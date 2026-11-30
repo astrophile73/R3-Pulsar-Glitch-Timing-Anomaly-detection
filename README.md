@@ -95,7 +95,7 @@ Linux or WSL2. Python 3.14, PINT (`pint-pulsar`) 1.1.8, PyTorch, Astropy, NumPy.
 
 ## Citation and licence
 
-Not yet citable. A `CITATION.cff` and a Zenodo DOI will be added at the first release. The licence will be chosen before the first release. If you use the data, cite the dataset papers listed above.
+Not yet citable. A Zenodo DOI will be added at the first release. The code is released under the [MIT License](LICENSE). If you use the data, cite the dataset papers listed above; the UTMOST data release carries its own MIT licence.
 
 ## Use of AI tools
 
