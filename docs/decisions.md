@@ -1,0 +1,13 @@
+# Decision log
+
+Format: `YYYY-MM-DD | decision | alternatives considered | reason | evidence/run_id`. Append only; correct with a new entry, never by editing an old one.
+
+Background: on 2026-11-17 the work restarted in `new version/`. `../rnaas_glitch_search/` is a read-only answer key. Decisions D2–D8 of 2026-11-17 (env, F0-step-only glitch model, ~1% FAP per pulsar, log-uniform injections, split by pulsar, Dunn 2022 as benchmark, gates V1–V8) stand unless revised below. Their original record is in `../rnaas_glitch_search/docs/lab_notebook.md`, entries of 2026-11-17.
+
+---
+
+2026-11-30 | Environment: use the venv `../pulsar_env` (Python 3.14.4, PINT 1.1.8); pin with `requirements.txt`; no conda-lock; libstempo deferred | conda-lock env on Python 3.11–3.12 as the strategy report proposed; a second venv inside `new version/` | the venv is already validated (80-bit longdouble, matches the answer key); a duplicate venv wasted 6 GB; libstempo is only a cross-check | `pip freeze` of both venvs identical (2026-11-30); duplicate deleted
+
+2026-11-30 | V5 wording: n = catalogued glitches inside each pulsar's span that exceed that pulsar's 90% threshold, fixed before any detection is examined; test is Poisson-binomial over per-glitch predicted ε at p ≥ 0.05 | keep "n≈9" (the HMM's detections); flat binomial at 90% for every glitch | the HMM's 9 detections are a property of the HMM, not of the data, so using them biases the test toward the HMM's sensitivity; glitches above a threshold have predicted recall ≥ 0.9 but not exactly 0.9 | no detector output exists yet; binomial checks: P(X≤6 \| 9, 0.9) = 0.053, P(X≤6 \| 10, 0.9) = 0.013, P(X≤8 \| 12, 0.9) = 0.026 (scipy, 2026-11-30)
+
+2026-11-30 | V7 becomes a reporting criterion, not a publication gate. Comparisons with the classical baseline and the Dunn 2022 HMM use the same FAR, the same detection definition (injected gap only; ±1 gap reported as secondary) and the same injected noise model (UTMOST-release EFAC/EQUAD/red noise; our own noise fits are a separate run) | keep "≤ 2× HMM" as a hard gate for the note (project instructions as of 2026-11-17); drop the comparison | Q1 is a measurement of detectability, so a worse limit is still informative; a hard gate would make the note publishable only for a favourable result, which is a publication bias. Matching the detection definition and noise model keeps the comparison fair: a looser definition would flatter the DL limits for reasons unrelated to the method | no detector output exists yet; it resolves the conflict between the project instructions and the earlier research plan noted on 2026-11-17

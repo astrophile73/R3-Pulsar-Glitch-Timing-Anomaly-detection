@@ -1,0 +1,65 @@
+# ---- Environments (venv lives at ../pulsar_env; never inside the repo) ----
+pulsar_env/
+.venv/
+venv/
+env/
+
+# ---- Personal / tool-local files: never public ----
+.vscode/
+.idea/
+
+# ---- Copyrighted literature (cite, do not redistribute) ----
+2202.12442v1.pdf
+literature/
+
+# ---- Data: raw downloads are fetched by script and checksummed ----
+# Keep only the manifest and README; the data themselves go to Zenodo.
+data/raw/*
+!data/raw/MANIFEST.sha256
+!data/raw/README.md
+data/interim/
+data/processed/*
+!data/processed/splits/
+data/external/*.pdf
+
+# ---- Runs: keep small metadata, drop weights and arrays ----
+runs/**/*.pt
+runs/**/*.pth
+runs/**/*.ckpt
+runs/**/*.npz
+runs/**/*.npy
+runs/**/*.h5
+*.pt
+*.ckpt
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- OS / Windows-WSL artefacts ----
+*:Zone.Identifier
+*:SandBoxSafeFile
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- LaTeX build products (paper/) ----
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
