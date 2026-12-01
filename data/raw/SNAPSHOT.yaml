@@ -1,0 +1,14 @@
+fetched: '2026-12-01'
+utmost:
+  repo: Molonglo/TimingDataRelease1
+  commit: e6c36c26b54749d89d29c148da98f0919b3ce5a8
+  commit_date: '2020-03-03T00:02:34Z'
+  files: 611
+atnf:
+  url: https://www.atnf.csiro.au/research/pulsar/psrcat/downloads/psrcat_pkg.tar.gz
+  version: 2.9.0
+  package_sha256: 55daa29f71f344c8de4064969b5812d6cb3a9b851efae0bef004ac9d5f6740c0
+  files:
+  - psrcat.db
+  - glitch.db
+  - psrcat_ref

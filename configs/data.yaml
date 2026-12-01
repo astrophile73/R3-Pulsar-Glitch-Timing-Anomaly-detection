@@ -1,20 +1,16 @@
-# Data sources for Phase 1. See docs/data_provenance.md for details and citations.
+# Data sources for Phase 1. See docs/data_provenance.md for citations and licences.
+# Policy (2026-12-01): always download the latest version; scripts/fetch_utmost.py records
+# what it got in data/raw/SNAPSHOT.yaml and data/raw/MANIFEST.sha256 (both committed).
 utmost:
   repo: Molonglo/TimingDataRelease1
-  commit: e6c36c26b54749d89d29c148da98f0919b3ce5a8   # latest commit, checked 2026-12-01
+  branch: master
   keep_suffixes: [".par", ".tim", ".clk"]
   keep_files: ["README.md", "LICENSE"]
   out_dir: data/raw/utmost
-  expected_counts: {par: 304, tim: 304, clk: 1}
 atnf:
-  version: "2.9.0"
-  source_dir: ../psrcat_tar          # unpacked psrcat_pkg.tar.gz (outside the repo)
-  package_sha256: 55daa29f71f344c8de4064969b5812d6cb3a9b851efae0bef004ac9d5f6740c0
-  out_dir: data/raw/atnf             # copy these files here, then add them to the manifest
-  files:
-    psrcat.db: bac32471fef3e60cfd734f1db85503a9bd0a565018cb98edff54475f87eb642f
-    glitch.db: f6feaf8f502d03bba7bf7de30b66d1a2f6a522d0fc363ab44612eee6393fab0b
-    psrcat_ref: a19516d7051b22813b7b3b9b91b069900786d0312fbb34544de10d9a4040f987
+  url: https://www.atnf.csiro.au/research/pulsar/psrcat/downloads/psrcat_pkg.tar.gz
+  files: [psrcat.db, glitch.db, psrcat_ref]
+  out_dir: data/raw/atnf
 validation:
   tres_tolerance: 0.05      # G1: |RMS/TRES - 1| <= 5%
   tres_pass_fraction: 0.95  # G1: fraction of pulsars that must pass

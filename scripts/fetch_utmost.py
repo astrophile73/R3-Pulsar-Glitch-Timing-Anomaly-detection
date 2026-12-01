@@ -1,54 +1,46 @@
-"""Task 1.1: fetch the raw inputs for Phase 1 and write the checksum manifest.
+"""Task 1.1: download the latest UTMOST and ATNF data and record exactly what was downloaded.
 
-Steps, in order:
-1. UTMOST DR1: list the files in the release at the pinned commit (one GitHub
-   API call). Keep .par/.tim/.clk plus README.md and LICENSE, and download each
-   one from raw.githubusercontent.com at that same commit.
-2. Verify every download. Git identifies each file by a SHA-1 of its bytes
-   (the "blob" hash). We recompute that hash locally and compare it with the
-   commit's file list, so a corrupted or changed file cannot slip in.
-3. ATNF: copy psrcat.db, glitch.db and psrcat_ref from the unpacked psrcat
-   package, refusing any file whose SHA-256 differs from configs/data.yaml.
-4. Write data/raw/MANIFEST.sha256 for everything under data/raw/.
+    python scripts/fetch_utmost.py            # first download; later runs only report
+    python scripts/fetch_utmost.py --update   # replace local data with the latest versions
 
-Safe to re-run: files already present and correct are skipped. A file that is
-present but different is an error and is never silently overwritten, because
-data/raw/ is immutable.
+What it does:
+1. UTMOST DR1: finds the latest commit of the release on GitHub and downloads the
+   .par/.tim/.clk files, README and LICENSE from that commit.
+2. ATNF: downloads psrcat_pkg.tar.gz and extracts psrcat.db, glitch.db, psrcat_ref.
+3. Writes data/raw/SNAPSHOT.yaml (UTMOST commit, ATNF version, date) and
+   data/raw/MANIFEST.sha256 (a checksum per file). Both are committed to git, so
+   every result can name the data it came from, and any change of data shows up
+   in `git diff`.
 
-Usage, from the repository root:
-    python scripts/fetch_utmost.py [--config configs/data.yaml]
-Then verify independently:
-    cd data/raw && sha256sum -c --quiet MANIFEST.sha256
+Without --update, existing data are never replaced: the script only tells you
+whether a newer version exists upstream. One study or release = one snapshot.
 """
 
 import argparse
 import hashlib
+import io
 import json
 import shutil
 import sys
+import tarfile
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
-TREE_API = "https://api.github.com/repos/{repo}/git/trees/{commit}?recursive=1"
-RAW_URL = "https://raw.githubusercontent.com/{repo}/{commit}/{path}"
-NOT_IN_MANIFEST = {"MANIFEST.sha256", "README.md"}  # top-level files of data/raw itself
+SNAPSHOT = RAW / "SNAPSHOT.yaml"
+NOT_IN_MANIFEST = {"MANIFEST.sha256", "README.md", "SNAPSHOT.yaml"}
 
 
 def http_get(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": "psrglitch-fetch"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
+    with urllib.request.urlopen(req, timeout=120) as resp:
         return resp.read()
-
-
-def git_blob_sha1(data: bytes) -> str:
-    """The hash git stores for a file: SHA-1 of 'blob <size>\\0' + content."""
-    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
 def sha256_file(path: Path) -> str:
@@ -59,92 +51,97 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def list_release(cfg: dict) -> list[dict]:
-    """Entries (path, git sha) of the files to fetch, taken from the pinned commit."""
-    tree = json.loads(http_get(TREE_API.format(repo=cfg["repo"], commit=cfg["commit"])))
-    if tree.get("truncated"):
-        raise RuntimeError("GitHub returned a truncated file list; cannot guarantee completeness")
-    suffixes = tuple(cfg["keep_suffixes"])
-    return [
-        e for e in tree["tree"]
-        if e["type"] == "blob" and (e["path"].endswith(suffixes) or e["path"] in cfg["keep_files"])
-    ]
+# ---------- UTMOST ----------
+
+def utmost_latest(cfg: dict) -> dict:
+    """Latest commit (sha, date) of the release branch."""
+    api = f"https://api.github.com/repos/{cfg['repo']}/commits/{cfg['branch']}"
+    c = json.loads(http_get(api))
+    return {"commit": c["sha"], "commit_date": c["commit"]["author"]["date"]}
 
 
-def fetch_one(entry: dict, cfg: dict, out_dir: Path) -> str:
-    dest = out_dir / entry["path"]
-    if dest.exists():
-        if git_blob_sha1(dest.read_bytes()) == entry["sha"]:
-            return "kept"
-        raise RuntimeError(f"{dest} exists but differs from commit {cfg['commit'][:10]}. "
-                           "data/raw is immutable: find out why before deleting it.")
-    url = RAW_URL.format(repo=cfg["repo"], commit=cfg["commit"], path=urllib.parse.quote(entry["path"]))
-    data = http_get(url)
-    if git_blob_sha1(data) != entry["sha"]:
-        raise RuntimeError(f"hash mismatch for {entry['path']}: download corrupted or source changed")
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dest.with_name(dest.name + ".part")  # write then rename: no half-written files
-    tmp.write_bytes(data)
-    tmp.replace(dest)
-    return "downloaded"
+def fetch_utmost(cfg: dict, commit: str) -> int:
+    tree_api = f"https://api.github.com/repos/{cfg['repo']}/git/trees/{commit}?recursive=1"
+    tree = json.loads(http_get(tree_api))
+    paths = [e["path"] for e in tree["tree"] if e["type"] == "blob"
+             and (e["path"].endswith(tuple(cfg["keep_suffixes"])) or e["path"] in cfg["keep_files"])]
+    out = ROOT / cfg["out_dir"]
 
+    def get_one(path: str) -> None:
+        url = f"https://raw.githubusercontent.com/{cfg['repo']}/{commit}/{urllib.parse.quote(path)}"
+        dest = out / path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(http_get(url))
 
-def fetch_utmost(cfg: dict) -> None:
-    entries = list_release(cfg)
-    counts = {s.lstrip("."): sum(e["path"].endswith(s) for e in entries) for s in cfg["keep_suffixes"]}
-    if counts != cfg["expected_counts"]:
-        raise RuntimeError(f"file counts {counts} differ from expected {cfg['expected_counts']}")
-    out_dir = ROOT / cfg["out_dir"]
     with ThreadPoolExecutor(max_workers=8) as pool:
-        status = list(pool.map(lambda e: fetch_one(e, cfg, out_dir), entries))
-    print(f"UTMOST @ {cfg['commit'][:10]}: {len(entries)} files "
-          f"({status.count('downloaded')} downloaded, {status.count('kept')} already present), {counts}")
+        list(pool.map(get_one, paths))
+    return len(paths)
 
 
-def copy_atnf(cfg: dict) -> None:
-    src_dir = (ROOT / cfg["source_dir"]).resolve()
-    out_dir = ROOT / cfg["out_dir"]
-    out_dir.mkdir(parents=True, exist_ok=True)
-    for name, expected in cfg["files"].items():
-        dest = out_dir / name
-        if dest.exists():
-            if sha256_file(dest) != expected:
-                raise RuntimeError(f"{dest} exists but its SHA-256 differs from configs/data.yaml")
-            continue
-        src = src_dir / name
-        if not src.exists():
-            raise FileNotFoundError(f"{src} not found: unpack psrcat_pkg.tar.gz there first")
-        if sha256_file(src) != expected:
-            raise RuntimeError(f"{src} SHA-256 differs from configs/data.yaml: different catalogue version?")
-        shutil.copy2(src, dest)
-    print(f"ATNF psrcat {cfg['version']}: {len(cfg['files'])} files verified in {cfg['out_dir']}")
+# ---------- ATNF ----------
 
+def atnf_version(psrcat_db: bytes) -> str:
+    """Catalogue version from the first line of psrcat.db, e.g. '#CATALOGUE 2.9.0' -> '2.9.0'."""
+    first = psrcat_db.split(b"\n", 1)[0].decode().strip()
+    return first.split()[-1] if first.startswith("#CATALOGUE") else "unknown"
+
+
+def fetch_atnf(cfg: dict) -> dict:
+    blob = http_get(cfg["url"])
+    out = ROOT / cfg["out_dir"]
+    out.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(fileobj=io.BytesIO(blob), mode="r:gz") as tar:
+        for name in cfg["files"]:
+            data = tar.extractfile(f"psrcat_tar/{name}").read()  # read only the files we need
+            (out / name).write_bytes(data)
+    return {"url": cfg["url"], "version": atnf_version((out / "psrcat.db").read_bytes()),
+            "package_sha256": hashlib.sha256(blob).hexdigest()}
+
+
+# ---------- record ----------
 
 def write_manifest(raw_dir: Path) -> int:
     """SHA-256 of every data file under raw_dir, in `sha256sum -c` format, sorted by path."""
-    files = sorted(
-        p for p in raw_dir.rglob("*")
-        if p.is_file() and not p.name.endswith(".part")
-        and p.relative_to(raw_dir).as_posix() not in NOT_IN_MANIFEST
-    )
+    files = sorted(p for p in raw_dir.rglob("*") if p.is_file()
+                   and p.relative_to(raw_dir).as_posix() not in NOT_IN_MANIFEST)
     lines = [f"{sha256_file(p)}  {p.relative_to(raw_dir).as_posix()}" for p in files]
     (raw_dir / "MANIFEST.sha256").write_text("\n".join(lines) + "\n")
     return len(lines)
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--config", default=str(ROOT / "configs" / "data.yaml"))
-    args = parser.parse_args()
+    ap = argparse.ArgumentParser(description="Download the latest UTMOST and ATNF data.")
+    ap.add_argument("--update", action="store_true", help="replace local data with the latest versions")
+    ap.add_argument("--config", default=str(ROOT / "configs" / "data.yaml"))
+    args = ap.parse_args()
     cfg = yaml.safe_load(Path(args.config).read_text())
-    try:
-        fetch_utmost(cfg["utmost"])
-        copy_atnf(cfg["atnf"])
-    except Exception as exc:  # report one clear line, never a half-finished manifest
-        print(f"FAILED: {exc}", file=sys.stderr)
-        return 1
+
+    latest = utmost_latest(cfg["utmost"])
+    have = yaml.safe_load(SNAPSHOT.read_text()) if SNAPSHOT.exists() else None
+
+    if have and not args.update:
+        same = have["utmost"]["commit"] == latest["commit"]
+        print(f"Local snapshot from {have['fetched']}: UTMOST {have['utmost']['commit'][:10]}, "
+              f"ATNF {have['atnf']['version']}.")
+        print("UTMOST is up to date." if same else
+              f"UTMOST has a newer commit {latest['commit'][:10]} ({latest['commit_date']}).")
+        print("Nothing changed. Use --update to download the latest versions.")
+        return 0
+
+    for sub in (cfg["utmost"]["out_dir"], cfg["atnf"]["out_dir"]):
+        shutil.rmtree(ROOT / sub, ignore_errors=True)  # a new snapshot starts clean
+    n_utmost = fetch_utmost(cfg["utmost"], latest["commit"])
+    atnf = fetch_atnf(cfg["atnf"])
+    snapshot = {
+        "fetched": date.today().isoformat(),
+        "utmost": {"repo": cfg["utmost"]["repo"], **latest, "files": n_utmost},
+        "atnf": {**atnf, "files": list(cfg["atnf"]["files"])},
+    }
+    SNAPSHOT.write_text(yaml.safe_dump(snapshot, sort_keys=False))
     n = write_manifest(RAW)
-    print(f"Manifest: {n} files in {(RAW / 'MANIFEST.sha256').relative_to(ROOT)}")
+    print(f"UTMOST {latest['commit'][:10]} ({latest['commit_date'][:10]}): {n_utmost} files")
+    print(f"ATNF psrcat {atnf['version']}: {len(cfg['atnf']['files'])} files")
+    print(f"Recorded in data/raw/SNAPSHOT.yaml and MANIFEST.sha256 ({n} files). Commit both.")
     return 0
 
 

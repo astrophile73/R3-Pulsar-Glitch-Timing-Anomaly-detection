@@ -1,13 +1,15 @@
 # Data provenance
 
-Every input dataset, where it comes from, its licence, and how it is pinned. Raw files live in `data/raw/` and are never edited. Their SHA-256 sums go in `data/raw/MANIFEST.sha256`, committed alongside them.
+Every input dataset, where it comes from and its licence.
+
+**Version policy (2026-12-01):** `scripts/fetch_utmost.py` downloads the **latest** UTMOST and ATNF data. It records what it got in `data/raw/SNAPSHOT.yaml` (UTMOST commit, ATNF version, package checksum, date) and `data/raw/MANIFEST.sha256` (one SHA-256 per file); both are committed. Raw files in `data/raw/` are never edited by hand. Each study or release uses one frozen snapshot. A newer version means `--update`, a full re-run and a new Zenodo version, never a silent swap mid-study.
 
 ## 1. UTMOST first open data release (benchmark set)
 
 | Item | Value |
 |---|---|
 | Source | <https://github.com/Molonglo/TimingDataRelease1> |
-| Pinned commit | `e6c36c26b54749d89d29c148da98f0919b3ce5a8` (2020-03-03, "Updated citation to arXiv preprint"). This is the repository's latest commit; checked 2026-12-01 |
+| Version used | Latest commit of `master`, resolved at download time. **Current snapshot:** `e6c36c26b54749d89d29c148da98f0919b3ce5a8` (2020-03-03, "Updated citation to arXiv preprint"); the repository has not changed since |
 | Licence | MIT (repository `LICENSE`) |
 | Cite | Lower et al. 2020, MNRAS 494, 228, doi:10.1093/mnras/staa615, arXiv:2002.12481. The release README asks users to cite it |
 | Content at the pinned commit | 1,167 files: 304 `.par`, 304 `.tim`, 1 `.clk` (in `clock_file/`), plus 280 posterior `.csv` (222 MB) and 276 `.pdf` plots (82 MB). Pulsars sit in `pulsars/` and `extended_pulsars/` |
@@ -29,14 +31,14 @@ Every input dataset, where it comes from, its licence, and how it is pinned. Raw
 |---|---|
 | What it is | The ATNF Pulsar Catalogue: published parameters for every known pulsar, a glitch table, the bibliography, and the `psrcat` query program (C source). **It contains no TOAs.** Its parameters come from many papers and epochs, so they are never used as a timing model for UTMOST TOAs; the release's own `.par` files are |
 | Version | **2.9.0**: first line of `psrcat.db` is `#CATALOGUE 2.9.0`. The ATNF catalogue history dates this release to 2026-10-06 (from the strategy report; to verify on the ATNF site) |
-| Source | `psrcat_pkg.tar.gz`, downloaded from the ATNF Pulsar Catalogue website on 2026-10-22 (file date; exact URL to record). Unpacked locally to `../psrcat_tar/` |
+| Source | <https://www.atnf.csiro.au/research/pulsar/psrcat/downloads/psrcat_pkg.tar.gz> (always the current release). The script downloads it and extracts only the three files below. On 2026-12-01 this URL served a file identical to the copy downloaded on 2026-10-22 (same SHA-256) |
 | Package SHA-256 | `psrcat_pkg.tar.gz`: `55daa29f71f344c8de4064969b5812d6cb3a9b851efae0bef004ac9d5f6740c0` (24 files) |
 | Files used | `psrcat.db` (parameters), `glitch.db` (glitches), `psrcat_ref` (references). The C sources and the compiled `psrcat` binary are tools, not data |
-| Copy into the repo | `data/raw/atnf/` (git-ignored); checksums go in `data/raw/MANIFEST.sha256` |
+| Destination | `data/raw/atnf/` (git-ignored); version and checksums recorded in `SNAPSHOT.yaml` and `MANIFEST.sha256` |
 | Licence / terms | The package README states no licence. Users are asked to cite the catalogue paper (to verify the exact wording on the ATNF site). Not redistributed: kept out of git and out of the Zenodo record; the record gives the version and checksums instead |
 | Cite | Manchester, Hobbs, Teoh & Hobbs 2005, AJ 129, 1993. For any individual value, cite its original reference as well (code in `psrcat_ref`) |
 
-**Files and checksums** (computed 2026-12-01 from `../psrcat_tar/`):
+**Files and checksums of the current snapshot** (2026-12-01):
 
 | File | Size (bytes) | Content | SHA-256 |
 |---|---|---|---|

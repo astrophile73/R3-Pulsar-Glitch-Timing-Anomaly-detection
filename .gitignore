@@ -17,6 +17,7 @@ literature/
 data/raw/*
 !data/raw/MANIFEST.sha256
 !data/raw/README.md
+!data/raw/SNAPSHOT.yaml
 data/interim/
 data/processed/*
 !data/processed/splits/

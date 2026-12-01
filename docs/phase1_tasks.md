@@ -12,7 +12,7 @@
 
 | # | Task | Output | Done when |
 |---|---|---|---|
-| 1.1 | **Fetch the data.** Write `scripts/fetch_utmost.py`: download only `.par`, `.tim`, `.clk`, README and LICENSE at the pinned commit in `configs/data.yaml` into `data/raw/utmost/`; copy the three ATNF files into `data/raw/atnf/`, checking each against the SHA-256 in `configs/data.yaml`; then write `data/raw/MANIFEST.sha256` | 304 `.par` + 304 `.tim` + 1 `.clk` + 3 ATNF files on disk; manifest committed | Re-running changes nothing; `sha256sum -c data/raw/MANIFEST.sha256` passes |
+| 1.1 | **Fetch the data.** `scripts/fetch_utmost.py` downloads the latest UTMOST `.par`/`.tim`/`.clk` files and the latest ATNF package, and records the snapshot (`SNAPSHOT.yaml`, `MANIFEST.sha256`) | Data in `data/raw/`; snapshot and manifest committed | Re-running changes nothing; `sha256sum -c MANIFEST.sha256` passes |
 | 1.2 | **Load one pulsar.** In `src/psrglitch/io.py`, write `load_pulsar(par, tim)` returning PINT model + TOAs, **sorted by time**, with the TCB/TDB rule applied (no `UNITS` line → TCB) | Works on J1731−4744 and one pulsar without a `UNITS` line | Unit test on both passes |
 | 1.3 | **Fit and residuals.** `fit_residuals(model, toas)`: weighted fit of the free parameters; return times, residuals and errors (in seconds), plus post-fit RMS and reduced χ² | A table row per pulsar | Agrees with the answer key on 4 pulsars, to rounding |
 | 1.4 | **Whole sample.** A script that runs 1.2–1.3 on every pulsar, separates binaries, and writes `data/interim/residuals/*.npz` plus `data/interim/summary.csv` | One row per pulsar: N_TOA, span, median σ_TOA, RMS, `TRES`, reduced χ², max gap, has red noise, n glitch terms | **G1 metric:** fraction within 5% of `TRES` |
@@ -40,3 +40,4 @@
 | Task | Date | Result |
 |---|---|---|
 | 1.1 | 2026-12-01 | Done. `scripts/fetch_utmost.py`: 611 UTMOST files (304 `.par`, 304 `.tim`, 1 `.clk`, README, LICENSE) at `e6c36c2`, each checked against its git blob hash; 3 ATNF files checked against SHA-256; manifest of 614 files passes `sha256sum -c`. A re-run downloads nothing and leaves the manifest unchanged. All 611 UTMOST files are byte-identical to the answer key's copy |
+| 1.1 (revised) | 2026-12-01 | Simplified to "download latest, record what you got". Hand-maintained hashes and the pinned commit were removed from the config. `--update` refreshes the data, and a plain run only reports whether a newer version exists upstream. The new snapshot is byte-identical to the first download (same 614-file manifest) |
