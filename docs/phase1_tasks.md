@@ -34,3 +34,9 @@
 - Every number that goes into a document must trace to a script and its output file.
 - Tests (`pytest -q`) pass before every commit.
 - Commit messages take the form `area: what and why`.
+
+## Progress
+
+| Task | Date | Result |
+|---|---|---|
+| 1.1 | 2026-12-01 | Done. `scripts/fetch_utmost.py`: 611 UTMOST files (304 `.par`, 304 `.tim`, 1 `.clk`, README, LICENSE) at `e6c36c2`, each checked against its git blob hash; 3 ATNF files checked against SHA-256; manifest of 614 files passes `sha256sum -c`. A re-run downloads nothing and leaves the manifest unchanged. All 611 UTMOST files are byte-identical to the answer key's copy |
