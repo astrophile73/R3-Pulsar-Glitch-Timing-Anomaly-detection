@@ -1,0 +1,12 @@
+# Pinned from the working environment (Python 3.14.4), 2026-12-01.
+# Install: python -m pip install -r requirements.txt && python -m pip install -e .
+pint-pulsar==1.1.8
+numpy==2.5.4
+scipy==1.18.1
+astropy==8.0.2
+pandas==3.1.1
+matplotlib==3.11.2
+PyYAML==6.0.3
+scikit-learn==1.9.1
+torch==2.14.1
+pytest==9.2.0

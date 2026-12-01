@@ -1,6 +1,6 @@
-# Research plan (DRAFT, 2026-11-30; not approved)
+# Research plan
 
-Nothing here is frozen until you approve it and the decision is written to `docs/decisions.md`.
+**Status:** questions frozen 2026-12-01 (see `docs/decisions.md`). Phase details may still change; the questions and gates may not.
 
 ## Deliverables
 1. **Zenodo record** with a GitHub mirror: code, trained weights, per-pulsar completeness tables, null score distributions, and the pinned DR1 data commit. One release per milestone; you make each release.

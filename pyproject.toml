@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "psrglitch"
+version = "0.0.1"
+description = "Pulsar glitch detectability from timing residuals: simulation-trained detector and completeness maps"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [{ name = "Raj Kondekar" }]
+dependencies = []   # pinned versions live in requirements.txt
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

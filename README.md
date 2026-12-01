@@ -2,7 +2,7 @@
 
 **How small a pulsar glitch can public timing data reveal, and can a neural detector trained on simulations measure that limit reliably?**
 
-> **Status (2026-11-30): planning complete, no results yet.** This repository holds the research plan, literature review and decision log. No detector exists yet, and nothing here should be cited as a result. Each validated stage will be released on GitHub and archived on Zenodo with a DOI.
+> **Status (2026-12-01): planning complete, Phase 1 (data) starting; no results yet.** This repository holds the research plan, literature review and decision log. No detector exists yet, and nothing here should be cited as a result. Each validated stage will be released on GitHub and archived on Zenodo with a DOI.
 
 ## Background
 
@@ -74,20 +74,29 @@ These were fixed before any detector output existed. Gate targets and their hist
 | [`docs/plan_draft.md`](docs/plan_draft.md) | Research questions, phases and gates |
 | [`docs/literature_review.md`](docs/literature_review.md) | Literature review and novelty check |
 | [`docs/decisions.md`](docs/decisions.md) | Dated decision log |
+| [`docs/validation_gates.md`](docs/validation_gates.md) | Validation and phase gates, fixed before any results |
+| [`docs/data_provenance.md`](docs/data_provenance.md) | Data sources, pinned commits, licences |
+| [`docs/phase1_tasks.md`](docs/phase1_tasks.md) | Phase 1 task list and acceptance criteria |
 | `Pulsar glitch timing noise ML.md` | Initial strategy report; known errors are corrected in the decision log |
 
-Planned layout: `src/psrglitch/` (package), `configs/`, `tests/`, `notebooks/`, `runs/`, `reports/figures/`.
+Code: `src/psrglitch/` (package), `configs/` (all tunables), `scripts/`, `tests/`. Planned: `notebooks/`, `runs/`, `reports/figures/`.
 
 ## Environment
 
-Linux or WSL2. Python 3.14, PINT (`pint-pulsar`) 1.1.8, PyTorch, Astropy, NumPy. PINT needs 80-bit `numpy.longdouble`, so native Apple Silicon builds are not supported. Pinned versions will be in `requirements.txt`.
+Linux or WSL2. Python 3.14, PINT (`pint-pulsar`) 1.1.8, PyTorch, Astropy, NumPy. PINT needs 80-bit `numpy.longdouble`, so native Apple Silicon builds are not supported.
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip install -e .
+pytest -q
+```
 
 ## Status and roadmap
 
 | Phase | Goal | State |
 |---|---|---|
-| 0 | Literature review, novelty check, questions and gates frozen | Done, except the ADS full-text query |
-| 1 | Data ingestion and residual validation | Next |
+| 0 | Literature review, novelty check, questions and gates frozen | Done (ADS query outstanding) |
+| 1 | Data ingestion and residual validation | In progress |
 | 2 | Simulator and classical baseline | Planned |
 | 3 | Detector training on simulations | Planned |
 | 4 | Real-data validation and the single test run | Planned |

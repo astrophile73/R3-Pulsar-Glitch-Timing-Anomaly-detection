@@ -1,0 +1,14 @@
+# Data sources for Phase 1. See docs/data_provenance.md for details and citations.
+utmost:
+  repo: Molonglo/TimingDataRelease1
+  commit: e6c36c26b54749d89d29c148da98f0919b3ce5a8   # latest commit, checked 2026-12-01
+  keep_suffixes: [".par", ".tim", ".clk"]
+  keep_files: ["README.md", "LICENSE"]
+  out_dir: data/raw/utmost
+  expected_counts: {par: 304, tim: 304, clk: 1}
+atnf_glitches:
+  path: ../psrcat_tar/glitch.db
+  sha256: f6feaf8f502d03bba7bf7de30b66d1a2f6a522d0fc363ab44612eee6393fab0b
+validation:
+  tres_tolerance: 0.05      # G1: |RMS/TRES - 1| <= 5%
+  tres_pass_fraction: 0.95  # G1: fraction of pulsars that must pass
