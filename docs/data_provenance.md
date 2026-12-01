@@ -23,14 +23,40 @@ Every input dataset, where it comes from, its licence, and how it is pinned. Raw
 | In hand | Table 3 (candidates), Table 4 (glitches), Table 6 (limits for the 7 glitching objects). Transcribed and checked in the answer key's `data/external/` |
 | Missing | Per-pulsar 90% limits for all 282 objects. These are only in the MNRAS supplementary material, which needs a browser download or a request to the author. Needed by Phase 4 (V7), **not** by Phase 1 |
 
-## 3. Glitch labels: ATNF Pulsar Catalogue
+## 3. ATNF Pulsar Catalogue (pulsar properties and glitch labels)
 
 | Item | Value |
 |---|---|
-| Source | psrcat package v2.9.0, `glitch.db` at `../psrcat_tar/glitch.db` |
-| SHA-256 | `f6feaf8f502d03bba7bf7de30b66d1a2f6a522d0fc363ab44612eee6393fab0b` (recorded 2026-11-16 in the answer key; re-verify on copy) |
-| Cite | Manchester et al. 2005, AJ 129, 1993, plus the original reference given for each glitch |
-| Use | (1) the range of injected Δν/ν; (2) catalogued glitches inside the UTMOST spans, for V5 |
+| What it is | The ATNF Pulsar Catalogue: published parameters for every known pulsar, a glitch table, the bibliography, and the `psrcat` query program (C source). **It contains no TOAs.** Its parameters come from many papers and epochs, so they are never used as a timing model for UTMOST TOAs; the release's own `.par` files are |
+| Version | **2.9.0**: first line of `psrcat.db` is `#CATALOGUE 2.9.0`. The ATNF catalogue history dates this release to 2026-10-06 (from the strategy report; to verify on the ATNF site) |
+| Source | `psrcat_pkg.tar.gz`, downloaded from the ATNF Pulsar Catalogue website on 2026-10-22 (file date; exact URL to record). Unpacked locally to `../psrcat_tar/` |
+| Package SHA-256 | `psrcat_pkg.tar.gz`: `55daa29f71f344c8de4064969b5812d6cb3a9b851efae0bef004ac9d5f6740c0` (24 files) |
+| Files used | `psrcat.db` (parameters), `glitch.db` (glitches), `psrcat_ref` (references). The C sources and the compiled `psrcat` binary are tools, not data |
+| Copy into the repo | `data/raw/atnf/` (git-ignored); checksums go in `data/raw/MANIFEST.sha256` |
+| Licence / terms | The package README states no licence. Users are asked to cite the catalogue paper (to verify the exact wording on the ATNF site). Not redistributed: kept out of git and out of the Zenodo record; the record gives the version and checksums instead |
+| Cite | Manchester, Hobbs, Teoh & Hobbs 2005, AJ 129, 1993. For any individual value, cite its original reference as well (code in `psrcat_ref`) |
+
+**Files and checksums** (computed 2026-12-01 from `../psrcat_tar/`):
+
+| File | Size (bytes) | Content | SHA-256 |
+|---|---|---|---|
+| `psrcat.db` | 10,548,603 | 4,503 pulsars | `bac32471fef3e60cfd734f1db85503a9bd0a565018cb98edff54475f87eb642f` |
+| `glitch.db` | 107,601 | 626 glitches in 211 pulsars (parsed 2026-11-16 in the answer key) | `f6feaf8f502d03bba7bf7de30b66d1a2f6a522d0fc363ab44612eee6393fab0b` (same as recorded 2026-11-16) |
+| `psrcat_ref` | 350,910 | Reference codes → bibliography | `a19516d7051b22813b7b3b9b91b069900786d0312fbb34544de10d9a4040f987` |
+
+**Uses in this project**
+
+1. **Glitch labels:** catalogued glitches inside each UTMOST pulsar's data span (Phase 1 task 1.7), which fix n for gate V5.
+2. **Injection range:** catalogued Δν/ν spans about 10⁻¹¹ to 10⁻⁵. Injections are log-uniform over a fixed range, **not** sampled from the catalogue distribution, which under-counts small glitches.
+3. **Pulsar properties:** ν, ν̇, characteristic age, spin-down power and surface field for Q1 (detectability vs spin properties), Q2 (glitch rate vs characteristic age) and Q4 (comparisons between pulsars with similar ν, ν̇ and age).
+4. **Context:** the UTMOST sample on the P–Ṗ diagram of all 4,503 known pulsars.
+
+**Known quirks of `glitch.db`** (found while parsing on 2026-11-16; details in the answer key's `data/external/README.md`):
+- some epochs carry absolute uncertainties such as `51285.7(8.6)`;
+- an undocumented `[s]` tag marks the slow glitches of B1822−09 and B1907+10, which must not be pooled with ordinary glitches;
+- two entries have `*` for both sizes;
+- two have unclosed uncertainty brackets;
+- five pairs in the same pulsar lie within 30 d of each other and may be one event reported twice.
 
 ## 4. Later sources (not needed for Phase 1)
 
