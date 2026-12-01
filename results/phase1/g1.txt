@@ -1,0 +1,6 @@
+pulsars/: 300 files, 294 loaded, 6 failed
+isolated (no BINARY): 283; binaries: 11
+G1: published-model RMS within 5% of TRES for 278/283 isolated pulsars = 98.2% (target >= 95%): PASS
+outside tolerance: J0536-7543 (0.360), J0646+0905 (0.554), J0842-4851 (0.199), J1709-4429 (1.130), J1825-0935 (1.062)
+failed to load: J0437-4715 [UnknownBinaryModel: Pulsar system/Binary model component T2 is not provided. Perhaps use DDK?], J0737-3039A [TimingModelError: Parameter MTOT is recognized by PINT, but not used in the current timing model. It is used in ['BinaryDDGR'], but the current timing model uses dict_k], J1600-3053 [ValueError: Companion mass M2 cannot be negative (-38.58763251641227 solMass)], J1909-3744 [UnknownBinaryModel: Pulsar system/Binary model component T2 is not provided. Perhaps use DDK?], J2051-0827 [UnknownBinaryModel: Pulsar system/Binary model component T2 is not provided. Perhaps use ELL1?], J2241-5236 [ValueError: Some FBn parameters are set but FB0 is not.]
+runtime 102s

@@ -1,0 +1,7 @@
+isolated pulsars loaded: 283
+span (yr): median 3.11, range 1.01-4.69
+TOAs: median 78, range 25-1420, total 29873
+median gap (d): median 5.0; largest gap (d): median 149, max 554
+median TOA uncertainty (us): median 460, range 5.0-17115
+published red noise (TNRedAmp present): 113 of 283; TNRedGam median 6.08, range 0.03-19.86
+glitch terms in .par: 7 pulsars on the P-Pdot plot; matched to ATNF: 283 of 283
