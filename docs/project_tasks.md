@@ -1,5 +1,7 @@
 # Project task list
 
+> **2026-12-02, Path A adopted:** the first note is classical-first; the neural detector moves to paper 2. The current sequence after Phase 2 is in [`roadmap_v2.md`](roadmap_v2.md). Phases 3–4 below now belong to paper 2.
+
 **Last updated:** 2026-12-01.
 
 Gates are defined in [`validation_gates.md`](validation_gates.md). Every sub-task is described in three lines in [`phase_details.md`](phase_details.md). Phase 1 detail and acceptance criteria are in [`phase1_tasks.md`](phase1_tasks.md). Durations assume about 10 h/week and are estimates. In total, roughly 13–17 weeks to the research note.
@@ -39,6 +41,7 @@ Gates are defined in [`validation_gates.md`](validation_gates.md). Every sub-tas
 | 2.5 | Classical baseline: step test using each pulsar's red-noise covariance. **Done 2026-12-02** |
 | 2.6 | Baseline false-alarm calibration and completeness, following the Dunn et al. protocol. **Done 2026-12-02** (v2 statistic approved) |
 | 2.7 | Reproduce several Dunn et al. limits. **G2: within 2–3×**. **2026-12-02: FAILS as specified (baseline 8–40× below the HMM); option A: proceed with conditions** |
+| 2.7b | Dunn's HMM on our simulations (like-for-like G2 part 2; condition (i)). **In progress: inputs generated; HMM environment to be installed by the author** (`docs/task_2_7b.md`) |
 | 2.8 | *(Recommended)* Zenodo v0.1: classical completeness tables |
 
 ## Phase 3: ML detector (≈ 3–4 weeks). Gate G3

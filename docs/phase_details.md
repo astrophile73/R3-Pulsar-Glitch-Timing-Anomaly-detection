@@ -1,5 +1,7 @@
 # Phases and sub-tasks in detail
 
+> **2026-12-02, Path A adopted:** after Phase 2 the first note follows [`roadmap_v2.md`](roadmap_v2.md) (tasks C1–C6). Phases 3–4 below now serve paper 2 (robust neural detection).
+
 **Last updated:** 2026-12-02.
 
 Each sub-task has three lines: **What** it produces, **How** it is done, and **Done when**, the check that closes it. Status is tracked in [`project_tasks.md`](project_tasks.md); gate targets are in [`validation_gates.md`](validation_gates.md). Durations assume about 10 h/week and are estimates.
@@ -115,6 +117,11 @@ Each sub-task has three lines: **What** it produces, **How** it is done, and **D
 - What: a check that our machinery gives sensible limits on shared pulsars.
 - How: compare baseline limits with Dunn's Table 6 (the 7 glitching pulsars), and with more pulsars once the supplement arrives.
 - Done when: limits within 2–3× of Dunn's (**G2**). If not, the simulator or noise model is wrong, so fix it before any ML.
+
+**2.7b HMM on our simulations** (added 2026-12-02; `docs/task_2_7b.md`)
+- What: Dunn et al.'s HMM run on our simulated datasets of the five shared pulsars.
+- How: Dunn's settings (§3.3, Table 2); 100 datasets per size, 9 sizes; K > 10^0.5 in the injected gap; runs under Octave in a separate environment.
+- Done when: HMM limits within 3× of Table 6 for every shared pulsar (revised G2 part 2, labelled post hoc); HMM vs baseline reported on identical data.
 
 **2.8 Zenodo v0.1 (recommended)**
 - What: a first citable release of the classical completeness tables and code.
