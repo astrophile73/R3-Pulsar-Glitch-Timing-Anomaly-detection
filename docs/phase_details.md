@@ -71,15 +71,20 @@ Each sub-task has three lines: **What** it produces, **How** it is done, and **D
 
 ## Phase 2: Simulator and classical baseline (≈ 3–4 weeks). Gate G2
 
-**2.0 Carry-over checks**
-- What: re-check Vela's extended solution, and flag implausible published noise values (`TNRedGam` up to 19.9).
-- How: same `TRES` test as G1 for Vela; list pulsars with spectral index above about 10 and inspect their residuals.
-- Done when: Vela's version is settled, and every flagged noise model is accepted, refitted or marked unreliable.
+**2.0 Carry-over checks** (done 2026-12-02; `docs/phase2_carryover.md`)
+- What: re-check Vela's solutions, a phase-coherence check for every pulsar, and flags for implausible published noise values.
+- How: refit Vela under three pulse-numbering modes; largest residual against P/2; list red-noise models with γ > 10.
+- Done when: done. Neither Vela version is coherent; 6 incoherent pulsars are excluded from residual metrics; 33 γ > 10 models are flagged for the 2.1 check.
+
+**2.0b Re-time J1740−3015 (optional, recommended before Phase 4)**
+- What: a phase-coherent solution for J1740−3015 (4 known glitches), and Vela if time allows.
+- How: phase-connect piecewise around each glitch with PINT, fitting glitch terms with tracked pulse numbers.
+- Done when: largest residual < 0.3 P and the glitch sizes agree with the catalogue, which returns its glitches to V5.
 
 **2.1 Noise model per pulsar**
 - What: white noise (EFAC, EQUAD) and power-law red noise (amplitude, index) for each pulsar.
 - How: read the TempoNest values from the `.par` (PINT ignores `TNGlobalEF/EQ`), then convert to one convention.
-- Done when: the conversion is unit-tested, and simulated noise has the published power spectrum.
+- Done when: the conversion is unit-tested; simulated noise has the published power spectrum; the post-fit residual RMS it predicts matches the observed RMS (posterior-predictive check), else the model is marked unreliable.
 
 **2.2 Fast simulator**
 - What: synthetic residuals at each pulsar's real TOA epochs and errors, with or without a glitch.
