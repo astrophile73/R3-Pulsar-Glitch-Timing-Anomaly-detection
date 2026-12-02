@@ -1,9 +1,9 @@
-# J1740-3015 re-timed (psrglitch task 2.0b); TDB; red noise omitted from the fit.
+# J1740-3015 re-timed (psrglitch task 2.0b); TDB; red noise omitted from the fit; release noise values appended.
 # Use with the release .tim and its -pn pulse numbers (TRACK -2).
-# Created: 2026-12-02T06:36:17.334044
+# Created: 2026-12-02T11:24:53.463595
 # PINT_version: 1.1.8
 # Format: pint
-# read_time: 2026-12-02T06:36:14.947722
+# read_time: 2026-12-02T11:24:51.043013
 # allow_tcb: True
 # convert_tcb: True
 # allow_T2: False
@@ -67,3 +67,8 @@ GLF1_4             -1.614056382039668e-15 1 4.956276368188593e-18
 GLF2_4                                0.0
 GLF0D_4                               0.0
 GLTD_4                                0.0
+TNGlobalEF 1.29049
+TNGLobalEQ -4.23534
+TNRedAmp -8.97267
+TNRedGam 4.781
+TNRedC 10

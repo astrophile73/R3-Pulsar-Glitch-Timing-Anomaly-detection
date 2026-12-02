@@ -111,7 +111,7 @@ Each sub-task has three lines: **What** it produces, **How** it is done, and **D
 - How: threshold at about 1% false-alarm probability per pulsar from nulls; bisect on Δν/ν with 100 injections per size, as Dunn et al. did.
 - Done when: every development pulsar has a threshold and a 90% limit, with its Monte Carlo uncertainty.
 
-**2.7 Reproduce Dunn et al.**
+**2.7 Reproduce Dunn et al.** (2026-12-02: G2 part 2 FAILS as specified, baseline 8–40× below the HMM; sensitivity confirmed by PINT and by real-noise injections; decision pending; `docs/phase2_dunn.md`)
 - What: a check that our machinery gives sensible limits on shared pulsars.
 - How: compare baseline limits with Dunn's Table 6 (the 7 glitching pulsars), and with more pulsars once the supplement arrives.
 - Done when: limits within 2–3× of Dunn's (**G2**). If not, the simulator or noise model is wrong, so fix it before any ML.

@@ -74,12 +74,16 @@ def main():
         lines.append(f"  GLEP_3 = {ep:9.2f}: chi2 = {g.resids.chi2:.4g}, largest |residual| {np.abs(r).max() / P:.3f} P")
 
     OUT_PAR.parent.mkdir(parents=True, exist_ok=True)
-    header = ("# J1740-3015 re-timed (psrglitch task 2.0b); TDB; red noise omitted from the fit.\n"
+    header = ("# J1740-3015 re-timed (psrglitch task 2.0b); TDB; red noise omitted from the fit; release noise values appended.\n"
               "# Use with the release .tim and its -pn pulse numbers (TRACK -2).\n")
     text = "\n".join(l for l in f.model.as_parfile().splitlines()
                      if not l.startswith(("# User", "# Host", "# OS", "# Python"))) + "\n"  # no local identity
     if "TRACK" not in text:
         text += "TRACK -2\n"
+    # keep the release noise model with the solution (it is not refitted here); found missing in task 2.7
+    rel = [l for l in PAR.read_text().splitlines()
+           if l.split()[:1] and l.split()[0].upper() in ("TNREDAMP", "TNREDGAM", "TNREDC", "TNGLOBALEF", "TNGLOBALEQ")]
+    text += "\n".join(rel) + "\n"
     OUT_PAR.write_text(header + text)
 
     # independent check: reload the written .par from scratch and refit as the pipeline does

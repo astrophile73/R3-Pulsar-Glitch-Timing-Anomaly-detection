@@ -1,0 +1,6 @@
+pulsar        Dunn HMM    baseline(sim)  baseline(real noise)  real/sim  real-noise event z (thr)
+J1257-1027   1.20e-09   4.66e-11       4.34e-11             0.93     -0.30 (2.68), glitch wins: False
+J1452-6036   1.40e-08   1.65e-09       2.47e-09             1.49     +2.60 (2.97), glitch wins: False
+J1703-4851   1.20e-08   3.08e-10       2.61e-10             0.85     +1.79 (2.71), glitch wins: True
+J1731-4744   6.20e-08   1.55e-09       1.65e-09             1.07     -3.13 (3.75), glitch wins: True
+J1740-3015   4.10e-08   2.70e-09       3.79e-09             1.40     -6.13 (3.77), glitch wins: True

@@ -1,0 +1,10 @@
+shared pulsars: 5 of 7 in Table 6 (others excluded as incoherent)
+  J0835-4510   Dunn 6.70e-09  excluded: incoherent solution (task 2.0)
+  J1257-1027   Dunn 1.20e-09  baseline 4.66e-11  ratio 0.04  (-1.41 dex)  within 3x: False  within 2x: False  MC: ours 0.052 dex, a 100-injection estimate ~0.094 dex
+  J1452-6036   Dunn 1.40e-08  baseline 1.65e-09  ratio 0.12  (-0.93 dex)  within 3x: False  within 2x: False  MC: ours 0.037 dex, a 100-injection estimate ~0.067 dex
+  J1703-4851   Dunn 1.20e-08  baseline 3.08e-10  ratio 0.03  (-1.59 dex)  within 3x: False  within 2x: False  MC: ours 0.084 dex, a 100-injection estimate ~0.170 dex
+  J1709-4429   Dunn 1.20e-08  excluded: incoherent solution (task 2.0)
+  J1731-4744   Dunn 6.20e-08  baseline 1.55e-09  ratio 0.03  (-1.60 dex)  within 3x: False  within 2x: False  MC: ours 0.043 dex, a 100-injection estimate ~0.099 dex
+  J1740-3015   Dunn 4.10e-08  baseline 2.70e-09  ratio 0.07  (-1.18 dex)  within 3x: False  within 2x: False  MC: ours 0.027 dex, a 100-injection estimate ~0.060 dex
+G2 part 2 (every shared pulsar within 3x): FAIL; within 2x: 0/5; median ratio 0.04
+context: baseline mean over 220 development pulsars 2.38e-09 vs Dunn mean over 282 = 1.9e-08 (ratio 0.13); medians are not given by Dunn
