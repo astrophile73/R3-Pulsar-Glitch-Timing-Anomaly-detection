@@ -17,3 +17,8 @@ validation:
 # Re-timed solutions that replace a release .par for the glitch analysis (used with the release .tim).
 timing_overrides:
   J1740-3015: results/phase2/J1740-3015_retimed.par   # task 2.0b; release solution incoherent (4.0 P)
+# Which release version to use for the glitch sample (decision 2026-12-02); default: pulsars/.
+version_overrides:
+  J1257-1027: extended_pulsars
+  J1452-6036: extended_pulsars
+  J1703-4851: extended_pulsars

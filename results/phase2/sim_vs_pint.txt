@@ -1,0 +1,49 @@
+cases: 48; pass: 46; fail: 2  (rule: max|PINT-fast| <= max(1e-3*max|fast|, 0.1*median sigma))
+  J0134-2937   pulsars  MJD  57793.82 dnu/nu 1e-10       max|fast|      767.403 us  max|diff|     0.0013 us  tol    7.802  pre-wrap      0.01 P  PASS
+  J0134-2937   pulsars  MJD  57793.82 dnu/nu 1e-09       max|fast|     7674.029 us  max|diff|     0.0128 us  tol    7.802  pre-wrap      0.06 P  PASS
+  J0134-2937   pulsars  MJD  57793.82 dnu/nu 1e-08 wrap  max|fast|    66019.422 us  max|diff|     0.1299 us  tol   66.019  pre-wrap      0.56 P  PASS
+  J0134-2937   pulsars  MJD  57793.82 dnu/nu 1e-07 wrap  max|fast|    89510.918 us  max|diff|     1.3013 us  tol   89.511  pre-wrap      5.60 P  PASS
+  J0134-2937   pulsars  MJD  58266.96 dnu/nu 1e-10       max|fast|      662.063 us  max|diff|     0.0013 us  tol    7.802  pre-wrap      0.00 P  PASS
+  J0134-2937   pulsars  MJD  58266.96 dnu/nu 1e-09       max|fast|     6620.629 us  max|diff|     0.0114 us  tol    7.802  pre-wrap      0.05 P  PASS
+  J0134-2937   pulsars  MJD  58266.96 dnu/nu 1e-08       max|fast|    66206.295 us  max|diff|     0.1137 us  tol   66.206  pre-wrap      0.48 P  PASS
+  J0134-2937   pulsars  MJD  58266.96 dnu/nu 1e-07 wrap  max|fast|   101097.988 us  max|diff|     1.1340 us  tol  101.098  pre-wrap      4.83 P  PASS
+  J1731-4744   pulsars  MJD  57645.39 dnu/nu 1e-10       max|fast|      648.639 us  max|diff|     0.0045 us  tol    9.054  pre-wrap      0.00 P  PASS
+  J1731-4744   pulsars  MJD  57645.39 dnu/nu 1e-09       max|fast|     6486.391 us  max|diff|     0.0447 us  tol    9.054  pre-wrap      0.01 P  PASS
+  J1731-4744   pulsars  MJD  57645.39 dnu/nu 1e-08       max|fast|    64863.910 us  max|diff|     0.4457 us  tol   64.864  pre-wrap      0.08 P  PASS
+  J1731-4744   pulsars  MJD  57645.39 dnu/nu 1e-07 wrap  max|fast|   150712.212 us  max|diff|     1.3669 us  tol  150.712  pre-wrap      0.78 P  PASS
+  J1731-4744   pulsars  MJD  58162.91 dnu/nu 1e-10       max|fast|      106.468 us  max|diff|     0.0016 us  tol    9.054  pre-wrap      0.00 P  PASS
+  J1731-4744   pulsars  MJD  58162.91 dnu/nu 1e-09       max|fast|     1064.677 us  max|diff|     0.0151 us  tol    9.054  pre-wrap      0.00 P  PASS
+  J1731-4744   pulsars  MJD  58162.91 dnu/nu 1e-08       max|fast|    10646.771 us  max|diff|     0.1504 us  tol   10.647  pre-wrap      0.01 P  PASS
+  J1731-4744   pulsars  MJD  58162.91 dnu/nu 1e-07       max|fast|   106467.707 us  max|diff|     1.5062 us  tol  106.468  pre-wrap      0.13 P  PASS
+  J1257-1027   extended MJD  57913.41 dnu/nu 1e-10       max|fast|     4441.979 us  max|diff|     0.0003 us  tol   39.130  pre-wrap      0.01 P  PASS
+  J1257-1027   extended MJD  57913.41 dnu/nu 1e-09       max|fast|    44419.793 us  max|diff|     0.0013 us  tol   44.420  pre-wrap      0.07 P  PASS
+  J1257-1027   extended MJD  57913.41 dnu/nu 1e-08 wrap  max|fast|   375515.291 us  max|diff|     0.0102 us  tol  375.515  pre-wrap      0.72 P  PASS
+  J1257-1027   extended MJD  57913.41 dnu/nu 1e-07 wrap  max|fast|   296693.103 us  max|diff|     0.0366 us  tol  296.693  pre-wrap      7.20 P  PASS
+  J1257-1027   extended MJD  58437.47 dnu/nu 1e-10       max|fast|     1454.656 us  max|diff|     0.0003 us  tol   39.130  pre-wrap      0.00 P  PASS
+  J1257-1027   extended MJD  58437.47 dnu/nu 1e-09       max|fast|    14546.565 us  max|diff|     0.0009 us  tol   39.130  pre-wrap      0.02 P  PASS
+  J1257-1027   extended MJD  58437.47 dnu/nu 1e-08       max|fast|   145465.645 us  max|diff|     0.0068 us  tol  145.466  pre-wrap      0.24 P  PASS
+  J1257-1027   extended MJD  58437.47 dnu/nu 1e-07 wrap  max|fast|   376995.223 us  max|diff|     0.0371 us  tol  376.995  pre-wrap      2.36 P  PASS
+  J1644-4559   pulsars  MJD  57551.21 dnu/nu 1e-10       max|fast|      711.541 us  max|diff|     0.0016 us  tol    1.824  pre-wrap      0.00 P  PASS
+  J1644-4559   pulsars  MJD  57551.21 dnu/nu 1e-09       max|fast|     7115.410 us  max|diff|     0.0183 us  tol    7.115  pre-wrap      0.02 P  PASS
+  J1644-4559   pulsars  MJD  57551.21 dnu/nu 1e-08       max|fast|    71154.103 us  max|diff|     0.1848 us  tol   71.154  pre-wrap      0.16 P  PASS
+  J1644-4559   pulsars  MJD  57551.21 dnu/nu 1e-07 wrap  max|fast|   399668.408 us  max|diff|     1.3072 us  tol  399.668  pre-wrap      1.56 P  PASS
+  J1644-4559   pulsars  MJD  58134.96 dnu/nu 1e-10       max|fast|     1472.732 us  max|diff|     0.0017 us  tol    1.824  pre-wrap      0.00 P  PASS
+  J1644-4559   pulsars  MJD  58134.96 dnu/nu 1e-09       max|fast|    14727.324 us  max|diff|     0.0157 us  tol   14.727  pre-wrap      0.03 P  PASS
+  J1644-4559   pulsars  MJD  58134.96 dnu/nu 1e-08       max|fast|   147273.237 us  max|diff|     0.1555 us  tol  147.273  pre-wrap      0.32 P  PASS
+  J1644-4559   pulsars  MJD  58134.96 dnu/nu 1e-07 wrap  max|fast|   273566.536 us  max|diff|     1.5164 us  tol  273.567  pre-wrap      3.24 P  PASS
+  J1740-3015   retimed  MJD  57657.31 dnu/nu 1e-10       max|fast|      452.130 us  max|diff|     0.0123 us  tol   15.960  pre-wrap      0.00 P  PASS
+  J1740-3015   retimed  MJD  57657.31 dnu/nu 1e-09       max|fast|     4521.301 us  max|diff|     0.1248 us  tol   15.960  pre-wrap      0.01 P  PASS
+  J1740-3015   retimed  MJD  57657.31 dnu/nu 1e-08       max|fast|    45213.010 us  max|diff|     1.2476 us  tol   45.213  pre-wrap      0.07 P  PASS
+  J1740-3015   retimed  MJD  57657.31 dnu/nu 1e-07 wrap  max|fast|   311753.111 us  max|diff|     9.8868 us  tol  311.753  pre-wrap      0.74 P  PASS
+  J1740-3015   retimed  MJD  58163.42 dnu/nu 1e-10       max|fast|      370.848 us  max|diff|     0.0129 us  tol   15.960  pre-wrap      0.00 P  PASS
+  J1740-3015   retimed  MJD  58163.42 dnu/nu 1e-09       max|fast|     3708.479 us  max|diff|     0.1307 us  tol   15.960  pre-wrap      0.01 P  PASS
+  J1740-3015   retimed  MJD  58163.42 dnu/nu 1e-08       max|fast|    37084.789 us  max|diff|     1.3047 us  tol   37.085  pre-wrap      0.06 P  PASS
+  J1740-3015   retimed  MJD  58163.42 dnu/nu 1e-07 wrap  max|fast|   253996.883 us  max|diff|     9.0533 us  tol  253.997  pre-wrap      0.61 P  PASS
+  J0030+0451   pulsars  MJD  58185.14 dnu/nu 1e-10       max|fast|      107.024 us  max|diff|     0.0003 us  tol    3.841  pre-wrap      0.02 P  PASS
+  J0030+0451   pulsars  MJD  58185.14 dnu/nu 1e-09       max|fast|     1070.242 us  max|diff|     0.0033 us  tol    3.841  pre-wrap      0.22 P  PASS
+  J0030+0451   pulsars  MJD  58185.14 dnu/nu 1e-08 wrap  max|fast|     3196.909 us  max|diff|     0.0698 us  tol    3.841  pre-wrap      2.20 P  PASS
+  J0030+0451   pulsars  MJD  58185.14 dnu/nu 1e-07 wrap  max|fast|     3164.191 us  max|diff|  4798.8003 us  tol    3.841  pre-wrap     22.25 P  FAIL
+  J0030+0451   pulsars  MJD  58332.74 dnu/nu 1e-10       max|fast|       68.110 us  max|diff|     0.0007 us  tol    3.841  pre-wrap      0.01 P  PASS
+  J0030+0451   pulsars  MJD  58332.74 dnu/nu 1e-09       max|fast|      681.104 us  max|diff|     0.0074 us  tol    3.841  pre-wrap      0.14 P  PASS
+  J0030+0451   pulsars  MJD  58332.74 dnu/nu 1e-08 wrap  max|fast|     3446.293 us  max|diff|     0.1527 us  tol    3.841  pre-wrap      1.40 P  PASS
+  J0030+0451   pulsars  MJD  58332.74 dnu/nu 1e-07 wrap  max|fast|     3010.200 us  max|diff|     9.1568 us  tol    3.841  pre-wrap     14.00 P  FAIL

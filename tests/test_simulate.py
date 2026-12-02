@@ -20,7 +20,7 @@ def toy_setup(n=60, seed=0, period=0.5):
     t = (mjd - mjd[0]) * 86400.0
     M = np.column_stack([np.ones(n), t, t**2])          # phase, F0, F1
     Q, _ = np.linalg.qr(M / err[:, None])
-    return SimSetup("TOY", mjd, t, err, period, Q,
+    return SimSetup("TOY", mjd, mjd, t, err, period, Q,
                     NoiseModel(efac=1.0, log10_A=-12, gamma=4, n_harm=10), ("PH", "F0", "F1")), M
 
 
@@ -42,8 +42,8 @@ def test_glitch_signal_shape_and_sign():
 def test_epochs_inside_and_gap_index_consistent():
     s, _ = toy_setup()
     ep, gap = draw_epochs(s, 5000, np.random.default_rng(1))
-    assert ep.min() >= s.mjd[1] and ep.max() <= s.mjd[-2]
-    assert np.all((s.mjd[gap] <= ep) & (ep <= s.mjd[gap + 1]))
+    assert ep.min() >= s.bmjd[1] and ep.max() <= s.bmjd[-2]
+    assert np.all((s.bmjd[gap] <= ep) & (ep <= s.bmjd[gap + 1]))
 
 
 def test_deterministic_for_a_seed():
@@ -74,3 +74,19 @@ def test_noise_level_agrees_with_posterior_predictive_check():
         w = 1 / s.err_s**2
         med = np.median(np.sqrt(np.sum(w * r**2, axis=1) / np.sum(w))) * 1e6
         assert med == pytest.approx(float(ppc[psr]["sim_median_us"]), rel=0.08)
+
+
+def test_validity_flag_marks_scrambled_realisations():
+    s, _ = toy_setup(period=0.005)
+    small = simulate(s, 1e-12, np.random.default_rng(2), n=10)
+    huge = simulate(s, 1e-5, np.random.default_rng(2), n=10)
+    assert small["validated"].all() and (small["prewrap_over_P"] < 1).all()
+    assert not huge["validated"].any()
+
+
+@pytest.mark.skipif(not (ROOT / "results/phase2/sim_vs_pint.csv").exists(), reason="run validate_sim_pint.py")
+def test_pint_agreement_holds_inside_validated_domain():
+    from psrglitch.simulate import VALIDATED_PREWRAP_P
+    rows = list(csv.DictReader(open(ROOT / "results/phase2/sim_vs_pint.csv")))
+    inside = [r for r in rows if float(r["prewrap_max_over_P"]) <= VALIDATED_PREWRAP_P]
+    assert len(inside) == 46 and all(r["pass"] == "True" for r in inside)

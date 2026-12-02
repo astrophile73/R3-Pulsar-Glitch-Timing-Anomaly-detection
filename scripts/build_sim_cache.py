@@ -6,11 +6,12 @@ For every coherent isolated pulsar (J1740-3015 via its re-timed .par): the TOA e
 errors, the spin period, an orthonormal basis of the whitened PINT design matrix of the free
 parameters (red-noise component dropped, as in the real-data fit), and the noise model.
 
-White-noise override (2.1 finding): J0536-7543, J0646+0905 and J0842-4851 have .par noise
-values fitted before TOAs were removed from the .tim (they fail the posterior-predictive
-check as too quiet). For them EFAC is re-estimated from the released TOAs as the square root
-of the post-fit reduced chi-squared with raw errors, with EQUAD = 0. This matches the
-observed noise level by construction, and the record says so.
+White-noise override (rule, 2026-12-02): every pulsar whose published model fails the
+posterior-predictive check as "too quiet" (results/phase2/noise_ppc.csv; run noise_ppc.py
+first) gets EFAC re-estimated from the released TOAs as the square root of the post-fit
+reduced chi-squared with raw errors, EQUAD dropped, red noise kept. Currently J0536-7543,
+J0646+0905, J0842-4851 (stale .par statistics) and the extended J1452-6036 (EFAC 2.78,
+CHI2R 0.17 in its .par). This matches the observed noise level by construction.
 
 Writes data/interim/sim_cache/<PSR>.npz and results/phase2/sim_cache_summary.csv.
 """
@@ -27,10 +28,14 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-STALE_WHITE = ("J0536-7543", "J0646+0905", "J0842-4851")
 
 
-def build(psr: str, override: str | None) -> dict:
+def too_quiet() -> set[str]:
+    path = ROOT / "results/phase2/noise_ppc.csv"
+    return {r["psr"] for r in csv.DictReader(open(path)) if r["verdict"] == "too_quiet"}
+
+
+def build(psr: str, override: str | None, source: str = "pulsars", reestimate_white: bool = False) -> dict:
     warnings.filterwarnings("ignore")
     from pint.residuals import Residuals
 
@@ -38,7 +43,7 @@ def build(psr: str, override: str | None) -> dict:
     from psrglitch.noise import NoiseModel
     from psrglitch.simulate import SimSetup, project
 
-    par = ROOT / "data/raw/utmost/pulsars" / psr / f"{psr}.par"
+    par = ROOT / "data/raw/utmost" / source / psr / f"{psr}.par"
     info = read_par_info(par)
     model, toas, _ = load_pulsar(ROOT / override if override else par, par.with_suffix(".tim"))
     m = copy.deepcopy(model)
@@ -48,10 +53,11 @@ def build(psr: str, override: str | None) -> dict:
     err = toas.get_errors().to_value("s")
     Q, _ = np.linalg.qr(M / err[:, None])
     noise = NoiseModel.from_par_info(info)
-    setup = SimSetup(psr, toas.get_mjds().value.astype(float), toas.get_tdb_seconds(dtype=np.float64),
+    bmjd = np.asarray(m.get_barycentric_toas(toas).value, dtype=float)   # glitch time base (as PINT)
+    setup = SimSetup(psr, toas.get_mjds().value.astype(float), bmjd, toas.get_tdb_seconds(dtype=np.float64),
                      err, 1.0 / float(m.F0.value), Q, noise, tuple(names))
     note = ""
-    if psr in STALE_WHITE:
+    if reestimate_white:
         r = project(setup, Residuals(toas, m, track_mode="use_pulse_numbers").time_resids.to_value("s"))
         chi2r = float(np.sum((r / err) ** 2) / (len(r) - Q.shape[1]))
         note = f"white override: EFAC {noise.efac} -> {np.sqrt(chi2r):.4f}, EQUAD {noise.log10_equad} -> none"
@@ -60,7 +66,7 @@ def build(psr: str, override: str | None) -> dict:
     out = ROOT / "data/interim/sim_cache"
     out.mkdir(parents=True, exist_ok=True)
     setup.save(out / f"{psr}.npz")
-    return {"psr": psr, "timing": "retimed" if override else "release", "n_toa": setup.n_toa,
+    return {"psr": psr, "source": source, "timing": "retimed" if override else "release", "n_toa": setup.n_toa,
             "n_params": Q.shape[1], "period_s": setup.period_s, "efac": setup.noise.efac,
             "log10_equad": setup.noise.log10_equad, "log10_A": setup.noise.log10_A,
             "gamma": setup.noise.gamma, "n_harm": setup.noise.n_harm, "note": note}
@@ -70,16 +76,21 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args()
-    overrides = yaml.safe_load((ROOT / "configs/data.yaml").read_text()).get("timing_overrides") or {}
+    cfg = yaml.safe_load((ROOT / "configs/data.yaml").read_text())
+    overrides = cfg.get("timing_overrides") or {}
+    versions = cfg.get("version_overrides") or {}
+    flagged = too_quiet()
     coh = {(r["psr"], r["source"]): r["verdict"] for r in csv.DictReader(open(ROOT / "results/phase2/coherence.csv"))}
     jobs = []
     for r in csv.DictReader(open(ROOT / "results/phase1/residual_summary.csv")):
         if r["source"] != "pulsars" or r["error"] or r["binary"]:
             continue
+        src = versions.get(r["psr"], "pulsars")
+        quiet = r["psr"] in flagged
         if r["psr"] in overrides:
-            jobs.append((r["psr"], overrides[r["psr"]]))
-        elif coh.get((r["psr"], "pulsars")) != "incoherent":
-            jobs.append((r["psr"], None))
+            jobs.append((r["psr"], overrides[r["psr"]], src, quiet))
+        elif coh.get((r["psr"], src)) != "incoherent":
+            jobs.append((r["psr"], None, src, quiet))
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         rows = list(pool.map(build, *zip(*jobs)))
     rows.sort(key=lambda x: x["psr"])
@@ -87,7 +98,8 @@ def main() -> int:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    print(f"cached {len(rows)} pulsars ({sum(r['timing'] == 'retimed' for r in rows)} re-timed)")
+    print(f"cached {len(rows)} pulsars ({sum(r['timing'] == 'retimed' for r in rows)} re-timed, "
+          f"{sum(r['source'] != 'pulsars' for r in rows)} from extended_pulsars/)")
     for r in rows:
         if r["note"]:
             print(f"  {r['psr']}: {r['note']}")

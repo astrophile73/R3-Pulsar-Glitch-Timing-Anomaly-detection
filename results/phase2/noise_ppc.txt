@@ -1,9 +1,9 @@
-pulsars checked: 278 (coherent isolated; J1740-3015 re-timed); nsim 500; seed 20261202
+pulsars checked: 278 (coherent isolated; J1740-3015 re-timed); nsim 500; seed 20261202; EQUAD convention temponest
 expected false flags if all models were right: 5.6
-all              n=278  consistent 275  too_quiet   3  too_noisy   0
-red-noise model  n=108  consistent 108  too_quiet   0  too_noisy   0
-  gamma <= 10    n= 75  consistent  75  too_quiet   0  too_noisy   0
+all              n=278  consistent 274  too_quiet   4  too_noisy   0
+red-noise model  n=111  consistent 110  too_quiet   1  too_noisy   0
+  gamma <= 10    n= 78  consistent  77  too_quiet   1  too_noisy   0
   gamma > 10     n= 33  consistent  33  too_quiet   0  too_noisy   0
-white only       n=170  consistent 167  too_quiet   3  too_noisy   0
+white only       n=167  consistent 164  too_quiet   3  too_noisy   0
 max |EQUAD convention effect| (PINT vs TempoNest, fraction of median sigma^2): 2.07e+02
-flagged: J0536-7543 (too_quiet, q=0.000), J0646+0905 (too_quiet, q=0.000), J0842-4851 (too_quiet, q=0.000)
+flagged: J0536-7543 (too_quiet, q=0.000), J0646+0905 (too_quiet, q=0.000), J0842-4851 (too_quiet, q=0.000), J1452-6036 (too_quiet, q=0.000, red)

@@ -69,7 +69,7 @@ def check(psr: str, source: str, override: str | None, nsim: int, convention: st
     verdict = "too_quiet" if q < 0.01 else ("too_noisy" if q > 0.99 else "consistent")
     equad = 10 ** info.equad_log10 if info.equad_log10 is not None else 0.0
     conv = ((nm.efac**2 - 1) * equad**2) / np.median(nm.white_sigma(err)) ** 2   # PINT vs TempoNest EQUAD
-    return {"psr": psr, "source": override and "retimed" or source, "has_red": nm.has_red,
+    return {"psr": psr, "source": "retimed" if override else source, "has_red": nm.has_red,
             "gamma": nm.gamma if nm.has_red else "", "gamma_gt_10": bool(nm.has_red and nm.gamma > 10),
             "obs_rms_us": obs * 1e6, "sim_median_us": float(np.median(sims)) * 1e6,
             "sim_p01_us": float(np.quantile(sims, 0.01)) * 1e6, "sim_p99_us": float(np.quantile(sims, 0.99)) * 1e6,
@@ -84,15 +84,17 @@ def main() -> int:
     args = ap.parse_args()
     cfg = yaml.safe_load((ROOT / "configs/data.yaml").read_text())
     overrides = cfg.get("timing_overrides") or {}
+    versions = cfg.get("version_overrides") or {}
     coh = {(r["psr"], r["source"]): r["verdict"] for r in csv.DictReader(open(ROOT / "results/phase2/coherence.csv"))}
     jobs = []
     for r in csv.DictReader(open(ROOT / "results/phase1/residual_summary.csv")):
         if r["source"] != "pulsars" or r["error"] or r["binary"]:
             continue
+        src = versions.get(r["psr"], "pulsars")
         if r["psr"] in overrides:
-            jobs.append((r["psr"], "pulsars", overrides[r["psr"]], args.nsim, args.convention))
-        elif coh.get((r["psr"], "pulsars")) != "incoherent":
-            jobs.append((r["psr"], "pulsars", None, args.nsim, args.convention))
+            jobs.append((r["psr"], src, overrides[r["psr"]], args.nsim, args.convention))
+        elif coh.get((r["psr"], src)) != "incoherent":
+            jobs.append((r["psr"], src, None, args.nsim, args.convention))
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         rows = list(pool.map(check, *zip(*jobs)))
     rows.sort(key=lambda x: x["q"])
