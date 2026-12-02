@@ -1,0 +1,8 @@
+development pulsars: 221 (test pulsars excluded); 400 realisations per check; seed 20261202
+(a) null free-jump z: |mean| max 0.072; std median 0.999, range 0.957-1.047; chance scale 1/sqrt(2n) = 0.035; pulsars beyond 3 x that: 0 (expected by chance about 0.6)
+(b) clear glitches (15 sigma): detected at injected gap median 1.000, min 0.958; within +/-1 gap median 0.840, min 0.380; exact gap median 0.505; within 30 d of the true epoch median 0.953, min 0.705
+(c) JUMPs 5-50 sigma, glitch model wins: median 0.013, max 0.323
+(d) gaps tested: 22015 in total, excluded as unidentifiable: 7 (J1452-6036, J1731-4744, J1740-3015); build time median 0.001 s, max 0.31 s; total 9 s
+worst (b): J1623-0908 0.96, J1834-0426 0.96, J0711-6830 0.97, J1646-6831 0.97, J1919+0021 0.98
+worst (c): J0742-2822 0.32 (N=180), J1803-2137 0.15 (N=52), J1757-2421 0.12 (N=66), J1805-1504 0.12 (N=28), J1841+0912 0.10 (N=29)
+worst (a): J1141-3322 std 1.047, J0134-2937 std 1.043, J1428-5530 std 0.957, J1555-3134 std 1.041, J1822-2256 std 1.040

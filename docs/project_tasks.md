@@ -36,7 +36,7 @@ Gates are defined in [`validation_gates.md`](validation_gates.md). Every sub-tas
 | 2.2 | Fast simulator: F0 step + red noise + white noise, then a refit. **Done 2026-12-02** |
 | 2.3 | Simulator checked against PINT's `Glitch` model (G2). **Done 2026-12-02: passed within the approved domain (pre-wrap ≤ 7.2 P)** |
 | 2.4 | Noise-only sets with hard negatives: steep red noise, ν̇ switching, anti-glitches, outliers, JUMPs, EFAC > 1. **Done 2026-12-02** |
-| 2.5 | Classical baseline: step test using each pulsar's red-noise covariance |
+| 2.5 | Classical baseline: step test using each pulsar's red-noise covariance. **Done 2026-12-02** |
 | 2.6 | Baseline false-alarm calibration and completeness, following the Dunn et al. protocol |
 | 2.7 | Reproduce several Dunn et al. limits. **G2: within 2–3×** |
 | 2.8 | *(Recommended)* Zenodo v0.1: classical completeness tables |

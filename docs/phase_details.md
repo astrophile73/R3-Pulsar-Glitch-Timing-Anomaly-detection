@@ -101,7 +101,7 @@ Each sub-task has three lines: **What** it produces, **How** it is done, and **D
 - How: steep red noise (index up to about 9), two-state spin-down switching, anti-glitches, outlier TOAs, JUMPs, EFAC above 1.
 - Done when: each nuisance type is generated, plotted and checked against its definition.
 
-**2.5 Classical baseline**
+**2.5 Classical baseline** (done 2026-12-02; `docs/phase2_baseline.md`; phase-continuous GLS step test + global jump veto)
 - What: the opponent the network has to beat, a step test that knows the red noise.
 - How: for each TOA gap, a generalised least-squares fit with and without an F0 step; the statistic is Δχ².
 - Done when: it recovers clear injected glitches in the correct gap, and its statistic is computed for every gap.
