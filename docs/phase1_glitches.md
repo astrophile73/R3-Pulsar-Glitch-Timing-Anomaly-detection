@@ -23,7 +23,7 @@ Lower et al. (2020) report 12 glitches in 7 pulsars in DR1. Dunn et al. (2022) d
 
 **The third glitch the HMM missed is Vela's MJD 56922 glitch**, Δν/ν = 0.39×10⁻⁹ (jbb+15, which is UTMOST's own early report). It lies well inside the data (first TOA MJD 56666.6), and it is about 17 times smaller than the HMM's 90% limit for Vela (6.7×10⁻⁹, Dunn et al. Table 6). Missing it is therefore expected, not a failure. *(Fact: catalogue and span. Inference: the 12-glitch accounting, which matches Lower et al.'s count.)*
 
-**† J1740−3015's third glitch has three different epochs.** The release `.par` gives MJD 57468.5 (`GLEP_3`), Dunn et al. 57476 ± 17, and ATNF (jbb+16) 57499.4. These fall in different TOA gaps. V5 scores a detection in the *correct gap*, so this glitch needs an explicit decision before any detector output: use the gap of the release `.par` epoch, or allow any gap between 57468 and 57500. *(Open.)*
+**† J1740−3015's third glitch has three different epochs.** The release `.par` gives MJD 57468.5 (`GLEP_3`), Dunn et al. 57476 ± 17, and ATNF (jbb+16) 57499.4. These fall in different TOA gaps. **Decided 2026-12-02:** for V5, a detection counts in any gap overlapping the epoch window MJD 57459–57499.4 (all three sources with their uncertainties); the same rule applies to every catalogued glitch. See `decisions.md`.
 
 ## Eight more catalogued glitches inside the `pulsars/` spans
 
@@ -45,6 +45,6 @@ These are not among Lower et al.'s 12. All are small. Most were reported later, 
 2. **They are real small glitches in public data that no automated search on DR1 reported**, which makes them natural test cases for Q3/Q4. The two J1825−0935 events may be among the "glitch-like events" Lower et al. (2020) describe in this pulsar. *(To check against that paper.)*
 3. **Some lie in long gaps** (J1825−0935: 128.7 d; J2346−0609: 108.5 d). Their epochs are poorly constrained, which limits any epoch-based scoring.
 
-## Version decision (proposed, needs your approval)
+## Version decision (approved 2026-12-02)
 
-For the glitch sample, use the `extended_pulsars/` versions of J1257−1027, J1452−6036 and J1703−4851. They contain the glitch, and they reproduce `TRES` exactly. For **Vela**, the extended version contains glitch 3 but reproduces its `TRES` only to a ratio of 0.56, while the `pulsars/` version matches. Re-check the extended Vela solution before relying on it.
+For the glitch sample, use the `extended_pulsars/` versions of J1257−1027, J1452−6036 and J1703−4851. They contain the glitch, and they reproduce `TRES` exactly. For **Vela**, the extended version contains glitch 3 but reproduces its `TRES` only to a ratio of 0.56, while the `pulsars/` version matches. Re-check the extended Vela solution before relying on it. **Approved:** extended versions for J1257, J1452 and J1703; Vela stays on `pulsars/` until re-checked, which leaves its MJD 58515.6 glitch out of the sample for now.
