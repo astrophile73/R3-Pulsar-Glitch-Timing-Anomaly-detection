@@ -1,0 +1,7 @@
+[v1 max z over gaps] 90% limit for 220/221: median 7.15e-10, mean 2.41e-09; band width (upper edge - limit) median 1.81 dex
+[v1 max z over gaps] independent FAP: median 0.0100; within the 95% band that includes threshold error: 0.95 (expected 0.95)
+[v1 max z over gaps] hard negatives above threshold (median): steep_red 0.696, switching 0.630, anti_glitch 0.384, outlier 0.046, jump 0.040, dm_step 0.026, efac 0.079
+[v2 z at best-fitting gap] 90% limit for 220/221: median 7.12e-10, mean 2.38e-09; band width (upper edge - limit) median 1.82 dex
+[v2 z at best-fitting gap] independent FAP: median 0.0100; within the 95% band that includes threshold error: 0.96 (expected 0.95)
+[v2 z at best-fitting gap] hard negatives above threshold (median): steep_red 0.355, switching 0.328, anti_glitch 0.040, outlier 0.030, jump 0.025, dm_step 0.020, efac 0.052
+v2 - v1 limit (dex) over 220 pulsars: median -0.002, 5-95% -0.011 to +0.000

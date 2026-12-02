@@ -106,7 +106,7 @@ Each sub-task has three lines: **What** it produces, **How** it is done, and **D
 - How: for each TOA gap, a generalised least-squares fit with and without an F0 step; the statistic is Δχ².
 - Done when: it recovers clear injected glitches in the correct gap, and its statistic is computed for every gap.
 
-**2.6 Baseline calibration and completeness**
+**2.6 Baseline calibration and completeness** (done 2026-12-02; `docs/phase2_completeness.md`; median 90% limit 7.1×10⁻¹⁰; v2 statistic pending approval)
 - What: per-pulsar thresholds and 90% detectable glitch sizes for the baseline.
 - How: threshold at about 1% false-alarm probability per pulsar from nulls; bisect on Δν/ν with 100 injections per size, as Dunn et al. did.
 - Done when: every development pulsar has a threshold and a 90% limit, with its Monte Carlo uncertainty.

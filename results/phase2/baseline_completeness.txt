@@ -1,0 +1,9 @@
+development pulsars: 221; nulls 20000 (+20000 independent); injections 500/size on 57 sizes; seed 20261202
+thresholds z: median 3.12, range 2.68-32.99
+independent FAP check (binomial 95% of nominal 1%): 186/221 pass (expected about 210 by chance alone); FAP median 0.0100; per pulsar-year median 0.0032
+90% limit found for 220/221; log10 dnu/nu median -9.15 (= 7.15e-10), 5-95% -10.02 to -8.20; mean of limits 2.41e-09 (Dunn et al. 2022, all 282: mean 1.9e-8)
+50% limit median -9.48; MC error of 90% limit median 0.023 dex
+Pd curves: monotone violations (drop > 0.02) in 221 pulsars; domain-limited 90% limits: 0
+hard negatives above threshold (median over pulsars): steep_red 0.696, switching 0.630, anti_glitch 0.384, outlier 0.046, jump 0.040, dm_step 0.026, efac 0.079
+best limits: J1730-2304 2.5e-11, J0711-6830 2.6e-11, J1210-5559 2.8e-11, J1807-0847 3.4e-11, J0134-2937 4.2e-11
+worst limits: J1805-1504 1.6e-07, J1133-6250 2.5e-08, J1809-2109 1.7e-08, J1559-5545 1.5e-08, J1945-0040 1.2e-08
