@@ -4,8 +4,8 @@
 
 For each shared pulsar (Dunn et al. 2022 Table 6, coherent in our pipeline): TOAs built the way
 Dunn et al. built theirs (their App. B), from our simulator's ingredients:
-  noise-free TOAs from the timing model we use (make_fake_toas_fromtim, real epochs,
-  frequencies and errors), plus a draw from the published noise model (psrglitch.noise:
+  noise-free TOAs from the timing model we use WITH ITS CATALOGUED GLITCHES REMOVED
+  (make_fake_toas_fromtim, real epochs, frequencies and errors), plus a draw from the published noise model (psrglitch.noise:
   TempoNest white + red) and an F0 step at an epoch uniform between the 2nd and the
   second-to-last TOA. No fit is applied: the HMM analyses raw TOAs.
 Sizes: 9 values of dnu/nu log-spaced from 0.1x to 10x Dunn's Table 6 limit; n datasets each;
@@ -51,6 +51,12 @@ def main():
         tim = ROOT / f"data/raw/utmost/{src}/{psr}/{psr}.tim"
         par = ROOT / cfg["timing_overrides"][psr] if psr in cfg["timing_overrides"] else ROOT / f"data/raw/utmost/{src}/{psr}/{psr}.par"
         model, _, _ = load_pulsar(par, tim)
+        # The release/re-timed .par carries the catalogued glitches; TOAs made from it would put the
+        # real glitch into every "noise-only" dataset (bug found in task 2.7b, 2026-12-02). Our
+        # simulator's nulls contain no glitch, so remove the Glitch component here as well.
+        if "Glitch" in model.components:
+            model.remove_component("Glitch")
+        assert not any(p.startswith("GL") for p in model.params), f"{psr}: glitch terms left in the model"
         s = SimSetup.load(ROOT / f"data/interim/sim_cache/{psr}.npz")
         base = make_fake_toas_fromtim(str(tim), model, add_noise=False)
         if "pulse_number" in base.table.colnames:
@@ -61,7 +67,9 @@ def main():
         if d.exists():
             shutil.rmtree(d)
         d.mkdir(parents=True)
-        shutil.copy(par, d / f"{psr}.par")
+        # the HMM gets the same glitch-free model the TOAs were made from (no local identity lines)
+        (d / f"{psr}.par").write_text("".join(l for l in model.as_parfile().splitlines(True)
+                                              if not l.startswith(("# User", "# Host", "# OS", "# Python"))))
         rng = np.random.default_rng([SEED, zlib.crc32(psr.encode())])
         sizes = dunn[psr] * np.logspace(-1, 1, 9)
         sets = [("null", 0.0, args.n_null)] + [(f"s{i}", sz, args.n) for i, sz in enumerate(sizes)]

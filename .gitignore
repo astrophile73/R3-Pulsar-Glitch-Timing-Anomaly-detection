@@ -64,3 +64,6 @@ desktop.ini
 *.log
 *.out
 *.synctex.gz
+
+# Octave dumps its workspace here when a run is interrupted (task 2.7b)
+octave-workspace
