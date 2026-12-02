@@ -27,7 +27,7 @@
 | Steep red noise / ν̇ switching | 70% / 63% | **36% / 33%** |
 | Outlier / JUMP / DM step / EFAC | 4.6 / 4.0 / 2.6 / 7.9% | **3.0 / 2.5 / 2.0 / 5.2%** |
 
-**Proposed: v2 as the baseline of record, pending the author's approval.** It costs nothing in completeness and is far more robust. The choice is made before any comparison with Dunn et al. (2.7) and before any real data. v1 stays in the record.
+**v2 is the baseline of record (approved by the author, 2026-12-02).** It costs nothing in completeness and is far more robust. The choice is made before any comparison with Dunn et al. (2.7) and before any real data. v1 stays in the record.
 
 ## Calibration
 
