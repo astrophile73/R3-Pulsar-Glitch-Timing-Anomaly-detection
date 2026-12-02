@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-01.
 
-Gates are defined in [`validation_gates.md`](validation_gates.md). Phase 1 detail and acceptance criteria are in [`phase1_tasks.md`](phase1_tasks.md). Durations assume about 10 h/week and are estimates. In total, roughly 13–17 weeks to the research note.
+Gates are defined in [`validation_gates.md`](validation_gates.md). Every sub-task is described in three lines in [`phase_details.md`](phase_details.md). Phase 1 detail and acceptance criteria are in [`phase1_tasks.md`](phase1_tasks.md). Durations assume about 10 h/week and are estimates. In total, roughly 13–17 weeks to the research note.
 
 ## Outstanding items
 

@@ -76,6 +76,7 @@ These were fixed before any detector output existed. Gate targets and their hist
 | [`docs/decisions.md`](docs/decisions.md) | Dated decision log |
 | [`docs/validation_gates.md`](docs/validation_gates.md) | Validation and phase gates, fixed before any results |
 | [`docs/data_provenance.md`](docs/data_provenance.md) | Data sources, pinned commits, licences |
+| [`docs/phase_details.md`](docs/phase_details.md) | Every phase and sub-task, three lines each |
 | [`docs/phase1_tasks.md`](docs/phase1_tasks.md) | Phase 1 task list and acceptance criteria |
 | `Pulsar glitch timing noise ML.md` | Initial strategy report; known errors are corrected in the decision log |
 
