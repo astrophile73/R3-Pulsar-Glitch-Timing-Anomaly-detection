@@ -1,0 +1,9 @@
+pulsars checked: 278 (coherent isolated; J1740-3015 re-timed); nsim 500; seed 20261202; EQUAD convention pint
+expected false flags if all models were right: 5.6
+all              n=278  consistent 254  too_quiet   8  too_noisy  16
+red-noise model  n=108  consistent 108  too_quiet   0  too_noisy   0
+  gamma <= 10    n= 75  consistent  75  too_quiet   0  too_noisy   0
+  gamma > 10     n= 33  consistent  33  too_quiet   0  too_noisy   0
+white only       n=170  consistent 146  too_quiet   8  too_noisy  16
+max |EQUAD convention effect| (PINT vs TempoNest, fraction of median sigma^2): 4.00e+01
+flagged: J0536-7543 (too_quiet, q=0.000), J0630-2834 (too_quiet, q=0.000), J0646+0905 (too_quiet, q=0.000), J0842-4851 (too_quiet, q=0.000), J0953+0755 (too_quiet, q=0.000), J1032-5911 (too_quiet, q=0.000), J1757-2421 (too_quiet, q=0.000), J1428-5530 (too_quiet, q=0.002), J1603-2712 (too_noisy, q=0.994), J1720-1633 (too_noisy, q=0.994), J1919+0021 (too_noisy, q=0.996), J1543+0929 (too_noisy, q=0.998), J1842-0359 (too_noisy, q=0.998), J2324-6054 (too_noisy, q=0.998), J0601-0527 (too_noisy, q=1.000), J1041-1942 (too_noisy, q=1.000), J1057-7914 (too_noisy, q=1.000), J1703-1846 (too_noisy, q=1.000), J1808-0813 (too_noisy, q=1.000), J1818-1422 (too_noisy, q=1.000), J1822-2256 (too_noisy, q=1.000), J1824-0127 (too_noisy, q=1.000), J1837-0653 (too_noisy, q=1.000), J1915+1009 (too_noisy, q=1.000)

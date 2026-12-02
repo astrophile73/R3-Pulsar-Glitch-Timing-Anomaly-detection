@@ -81,7 +81,7 @@ Each sub-task has three lines: **What** it produces, **How** it is done, and **D
 - How: phase-connect piecewise around each glitch with PINT, fitting glitch terms with tracked pulse numbers.
 - Done when: largest residual < 0.3 P and the glitch sizes agree with the catalogue, which returns its glitches to V5.
 
-**2.1 Noise model per pulsar**
+**2.1 Noise model per pulsar** (done 2026-12-02; `docs/phase2_noise.md`; 275/278 pass; TempoNest EQUAD convention confirmed by the data)
 - What: white noise (EFAC, EQUAD) and power-law red noise (amplitude, index) for each pulsar.
 - How: read the TempoNest values from the `.par` (PINT ignores `TNGlobalEF/EQ`), then convert to one convention.
 - Done when: the conversion is unit-tested; simulated noise has the published power spectrum; the post-fit residual RMS it predicts matches the observed RMS (posterior-predictive check), else the model is marked unreliable.

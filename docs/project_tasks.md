@@ -32,7 +32,7 @@ Gates are defined in [`validation_gates.md`](validation_gates.md). Every sub-tas
 |---|---|
 | 2.0 | Carry-over checks: Vela, phase coherence of every pulsar, noise-model flags. **Done 2026-12-02** |
 | 2.0b | Re-time J1740−3015 to restore its 4 known glitches for V5. **Done 2026-12-02** (Vela not attempted) |
-| 2.1 | Noise model per pulsar from the release `.par` files; unit-tested amplitude-convention conversion |
+| 2.1 | Noise model per pulsar from the release `.par` files; unit-tested amplitude-convention conversion. **Done 2026-12-02** |
 | 2.2 | Fast simulator: F0 step + red noise + white noise, then a refit |
 | 2.3 | Simulator checked against PINT's `Glitch` model (G2) |
 | 2.4 | Noise-only sets with hard negatives: steep red noise, ν̇ switching, anti-glitches, outliers, JUMPs, EFAC > 1 |

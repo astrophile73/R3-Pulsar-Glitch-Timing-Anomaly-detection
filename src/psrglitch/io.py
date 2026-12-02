@@ -42,6 +42,7 @@ class ParInfo:
     efac: float | None          # TNGlobalEF
     equad_log10: float | None   # TNGlobalEQ: log10(EQUAD / s)
     track: str | None = None    # TRACK: "-2" means use the .tim pulse numbers
+    red_c: int | None = None    # TNRedC: number of red-noise Fourier frequencies
     extra: dict = field(default_factory=dict)
 
 
@@ -71,7 +72,7 @@ def read_par_info(par: str | Path) -> ParInfo:
         name=name, has_units_line="UNITS" in vals, tres_us=num("TRES"), chi2r_par=num("CHI2R"),
         ntoa_par=num("NTOA", int), binary=vals.get("BINARY"), n_glitches=len(glep),
         red_amp=num("TNREDAMP"), red_gam=num("TNREDGAM"), efac=num("TNGLOBALEF"),
-        equad_log10=num("TNGLOBALEQ"), track=vals.get("TRACK"),
+        equad_log10=num("TNGLOBALEQ"), track=vals.get("TRACK"), red_c=num("TNREDC", int),
     )
 
 
