@@ -41,6 +41,8 @@ class SimSetup:
     Q: np.ndarray            # orthonormal basis of the whitened design matrix (N x p)
     noise: NoiseModel
     params: tuple            # fitted parameter names, for the record
+    f0: float = float("nan")  # spin frequency (Hz)
+    f1: float = float("nan")  # spin-down rate (Hz/s), for nu-dot switching
 
     @property
     def n_toa(self) -> int:
@@ -49,7 +51,7 @@ class SimSetup:
     def save(self, path: Path) -> None:
         n = self.noise
         np.savez(path, psr=self.psr, mjd=self.mjd, bmjd=self.bmjd, t_s=self.t_s, err_s=self.err_s,
-                 period_s=self.period_s, Q=self.Q, params=np.array(self.params),
+                 period_s=self.period_s, Q=self.Q, params=np.array(self.params), f0=self.f0, f1=self.f1,
                  noise=np.array([n.efac, np.nan if n.log10_equad is None else n.log10_equad,
                                  np.nan if n.log10_A is None else n.log10_A,
                                  np.nan if n.gamma is None else n.gamma, n.n_harm]))
@@ -60,7 +62,8 @@ class SimSetup:
         efac, leq, la, g, nh = d["noise"]
         val = lambda x: None if np.isnan(x) else float(x)
         return cls(str(d["psr"]), d["mjd"], d["bmjd"], d["t_s"], d["err_s"], float(d["period_s"]), d["Q"],
-                   NoiseModel(float(efac), val(leq), val(la), val(g), int(nh)), tuple(d["params"]))
+                   NoiseModel(float(efac), val(leq), val(la), val(g), int(nh)), tuple(d["params"]),
+                   float(d["f0"]) if "f0" in d else float("nan"), float(d["f1"]) if "f1" in d else float("nan"))
 
 
 def project(setup: SimSetup, r: np.ndarray) -> np.ndarray:

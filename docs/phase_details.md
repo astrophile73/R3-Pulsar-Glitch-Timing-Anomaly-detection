@@ -96,7 +96,7 @@ Each sub-task has three lines: **What** it produces, **How** it is done, and **D
 - How: the same injections through PINT's `make_fake_toas_fromMJDs` with a `Glitch` component, then compare residuals.
 - Done when: agreement within tolerance on unit tests (**part of G2**). No training before this passes.
 
-**2.4 Noise-only sets with hard negatives**
+**2.4 Noise-only sets with hard negatives** (done 2026-12-02; `docs/phase2_negatives.md`)
 - What: null realisations containing the things that imitate glitches.
 - How: steep red noise (index up to about 9), two-state spin-down switching, anti-glitches, outlier TOAs, JUMPs, EFAC above 1.
 - Done when: each nuisance type is generated, plotted and checked against its definition.

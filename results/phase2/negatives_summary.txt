@@ -1,0 +1,10 @@
+pulsars 278, 200 realisations per kind per pulsar, seed 20261202
+kind          median vis.      10-90% vis.  frac vis.>1  out of domain
+  vis. = post-fit RMS of the nuisance alone / median white sigma of the pulsar
+steep_red            1.56   0.381-6.67            62.8%          0.00%
+switching            2.53  0.0449-75.1            62.8%          0.17%
+anti_glitch          8.18  0.0118-476             63.1%         15.35%
+outlier              1.72   0.528-5.15            72.8%          0.00%
+jump                 1.04   0.204-5.39            51.0%          0.00%
+dm_step             0.195  0.0181-2.05            19.4%          0.00%
+efac                 2.41   0.917-4.35            88.3%          0.00%

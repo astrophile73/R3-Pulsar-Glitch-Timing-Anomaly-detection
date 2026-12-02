@@ -55,7 +55,7 @@ def build(psr: str, override: str | None, source: str = "pulsars", reestimate_wh
     noise = NoiseModel.from_par_info(info)
     bmjd = np.asarray(m.get_barycentric_toas(toas).value, dtype=float)   # glitch time base (as PINT)
     setup = SimSetup(psr, toas.get_mjds().value.astype(float), bmjd, toas.get_tdb_seconds(dtype=np.float64),
-                     err, 1.0 / float(m.F0.value), Q, noise, tuple(names))
+                     err, 1.0 / float(m.F0.value), Q, noise, tuple(names), float(m.F0.value), float(m.F1.value))
     note = ""
     if reestimate_white:
         r = project(setup, Residuals(toas, m, track_mode="use_pulse_numbers").time_resids.to_value("s"))
