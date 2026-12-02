@@ -111,7 +111,7 @@ Each sub-task has three lines: **What** it produces, **How** it is done, and **D
 - How: threshold at about 1% false-alarm probability per pulsar from nulls; bisect on Δν/ν with 100 injections per size, as Dunn et al. did.
 - Done when: every development pulsar has a threshold and a 90% limit, with its Monte Carlo uncertainty.
 
-**2.7 Reproduce Dunn et al.** (2026-12-02: G2 part 2 FAILS as specified, baseline 8–40× below the HMM; sensitivity confirmed by PINT and by real-noise injections; decision pending; `docs/phase2_dunn.md`)
+**2.7 Reproduce Dunn et al.** (2026-12-02: G2 part 2 FAILS as specified, baseline 8–40× below the HMM; sensitivity confirmed by PINT and by real-noise injections; option A chosen: proceed, with an HMM run before any HMM claim and G3 judged on misspecified noise; `docs/phase2_dunn.md`)
 - What: a check that our machinery gives sensible limits on shared pulsars.
 - How: compare baseline limits with Dunn's Table 6 (the 7 glitching pulsars), and with more pulsars once the supplement arrives.
 - Done when: limits within 2–3× of Dunn's (**G2**). If not, the simulator or noise model is wrong, so fix it before any ML.
@@ -150,7 +150,7 @@ Each sub-task has three lines: **What** it produces, **How** it is done, and **D
 - How: null score distributions per pulsar; adjacent gaps that fire together are merged into one event.
 - Done when: the empirical false-alarm rate on fresh nulls matches nominal for development pulsars.
 
-**3.6 Ablations and seeds**
+**3.6 Ablations and seeds** (condition fixed 2026-12-02: G3 judged on Gaussian nulls AND misspecified noise; the network must beat the baseline at fixed FAR on the misspecified sets)
 - What: evidence of what the network relies on, and how stable it is.
 - How: drop the σ channel, vary window length, swap the noise model; ≥ 5 seeds for headline numbers.
 - Done when: **G3**: it beats the baseline at a fixed false-alarm rate on validation pulsars, stable across seeds. If not, publish the classical result and stop the ML track.
@@ -169,7 +169,7 @@ Each sub-task has three lines: **What** it produces, **How** it is done, and **D
 - How: count n before looking at detections; score with the epoch-window rule; compare sizes with PINT phase-coherent fits.
 - Done when: recall is consistent with prediction (p ≥ 0.05), and pulls have mean within ±0.2 and width 0.8–1.2.
 
-**4.3 V7–V8: comparison and reproducibility**
+**4.3 V7–V8: comparison and reproducibility** (condition fixed 2026-12-02: run `ldunn/glitch_hmm` on our simulations of the shared pulsars before any HMM claim)
 - What: the per-pulsar comparison with the baseline and the HMM, and a clean-clone rerun.
 - How: same false-alarm rate, detection definition and noise model as Dunn et al. (needs the supplement); fresh clone, fetch, rerun.
 - Done when: V7 is reported, whichever way it falls; V8 reproduces the headline numbers within the seed spread.

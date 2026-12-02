@@ -38,7 +38,7 @@ Gates are defined in [`validation_gates.md`](validation_gates.md). Every sub-tas
 | 2.4 | Noise-only sets with hard negatives: steep red noise, ν̇ switching, anti-glitches, outliers, JUMPs, EFAC > 1. **Done 2026-12-02** |
 | 2.5 | Classical baseline: step test using each pulsar's red-noise covariance. **Done 2026-12-02** |
 | 2.6 | Baseline false-alarm calibration and completeness, following the Dunn et al. protocol. **Done 2026-12-02** (v2 statistic approved) |
-| 2.7 | Reproduce several Dunn et al. limits. **G2: within 2–3×**. **2026-12-02: FAILS as specified (baseline 8–40× below the HMM); decision pending** |
+| 2.7 | Reproduce several Dunn et al. limits. **G2: within 2–3×**. **2026-12-02: FAILS as specified (baseline 8–40× below the HMM); option A: proceed with conditions** |
 | 2.8 | *(Recommended)* Zenodo v0.1: classical completeness tables |
 
 ## Phase 3: ML detector (≈ 3–4 weeks). Gate G3

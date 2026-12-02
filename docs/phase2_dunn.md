@@ -57,7 +57,9 @@ G2's premise was that a large mismatch means our simulator or noise model is wro
 2. **The network's opponent is the GLS baseline** (gate G3). Under Gaussian noise drawn from the published model, a GLS test is optimal, so **no network can beat it there**. A network can only win where the noise model is wrong. Task 2.6 showed that one in three strong steep-red-noise or switching realisations already fools the baseline. G3 must therefore be judged on realistic, misspecified noise (the hard negatives and the real-noise injections), not on Gaussian nulls alone. Otherwise the ML track fails by construction.
 3. **The note's story may change.** "A phase-coherent classical test reaches about ten times deeper than published HMM limits on the same public data", once confirmed with the HMM itself, is a result in its own right. The project's stated fallback (publish the classical completeness study if the network fails G3) becomes a strong outcome rather than a consolation.
 
-## Decision needed (author)
+## Decision (author, 2026-12-02): option A
+
+Recorded in `decisions.md`. Phase 3 proceeds with conditions (i) and (ii) below. The options as proposed:
 
 **Option A (recommended):**
 - Record G2 part 2 as failed *as written*. Its premise (a mismatch means our simulator is wrong) is refuted by two independent checks, and both checks pass 5/5.
