@@ -76,7 +76,7 @@ Each sub-task has three lines: **What** it produces, **How** it is done, and **D
 - How: refit Vela under three pulse-numbering modes; largest residual against P/2; list red-noise models with γ > 10.
 - Done when: done. Neither Vela version is coherent; 6 incoherent pulsars are excluded from residual metrics; 33 γ > 10 models are flagged for the 2.1 check.
 
-**2.0b Re-time J1740−3015 (optional, recommended before Phase 4)**
+**2.0b Re-time J1740−3015** (done 2026-12-02; largest residual 0.054 P; Vela not attempted)
 - What: a phase-coherent solution for J1740−3015 (4 known glitches), and Vela if time allows.
 - How: phase-connect piecewise around each glitch with PINT, fitting glitch terms with tracked pulse numbers.
 - Done when: largest residual < 0.3 P and the glitch sizes agree with the catalogue, which returns its glitches to V5.

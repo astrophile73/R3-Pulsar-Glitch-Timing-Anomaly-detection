@@ -48,6 +48,21 @@ def main():
         coh.append({"psr": r["psr"], "source": r["source"], "period_s": P,
                     "rms_over_P": float(r["fit_rms_us"]) * 1e-6 / P, "max_abs_over_P": mx,
                     "verdict": verdict(mx), "pulse_numbers": r["pulse_numbers"]})
+    import yaml
+    overrides = yaml.safe_load((ROOT / "configs/data.yaml").read_text()).get("timing_overrides", {}) or {}
+    for psr, par in overrides.items():  # re-timed solutions (task 2.0b)
+        npz = ROOT / "data/interim/residuals/retimed" / f"{psr}.npz"
+        if not npz.exists():
+            continue
+        d = np.load(npz)
+        f0 = next(float(l.split()[1]) for l in (ROOT / par).read_text().splitlines() if l.split()[:1] == ["F0"])
+        P = 1.0 / f0
+        x = d["resid_s"]
+        w = 1 / d["err_s"] ** 2
+        mx = float(np.abs(x).max() / P)
+        coh.append({"psr": psr, "source": "retimed", "period_s": P,
+                    "rms_over_P": float(np.sqrt(np.sum(w * x**2) / np.sum(w)) / P), "max_abs_over_P": mx,
+                    "verdict": verdict(mx), "pulse_numbers": "release"})
     with open(OUT / "coherence.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(coh[0]))
         w.writeheader()
@@ -72,6 +87,8 @@ def main():
     g = np.array([n["gamma"] for n in noise])
     a = np.array([n["log10_amp"] for n in noise])
     lines = [
+        "    re-timed: " + (", ".join(f"{c['psr']} {c['max_abs_over_P']:.3f}P {c['verdict']}" for c in coh
+                                    if c["source"] == "retimed") or "none"),
         "(a) coherence, pulsars/ isolated: " + ", ".join(
             f"{v} {sum(c['verdict'] == v for c in main_coh)}" for v in ("coherent", "marginal", "incoherent")),
         "    not coherent: " + ", ".join(f"{c['psr']} [{c['source'][:8]}] {c['max_abs_over_P']:.2f}P {c['verdict']}"

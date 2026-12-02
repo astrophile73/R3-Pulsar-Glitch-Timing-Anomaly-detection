@@ -55,3 +55,25 @@ Restoring coherent solutions would return up to 7 known glitches to V5:
 - **Vela:** 1,420 TOAs, large glitches with fast recoveries. Harder.
 
 **Recommendation:** re-time J1740−3015 as an optional task (2.0b) before Phase 4. Leave Vela unless time allows. Dunn et al.'s HMM does not need phase-coherent residuals, because it tracks frequency between TOA gaps. That is a real structural advantage over residual-based methods, and the note should state it.
+
+## (c) Task 2.0b: J1740−3015 re-timed (done 2026-12-02)
+
+The release pulse numbers were right; the release glitch parameters were never fitted to convergence, so the model drifted by about 5 turns. With the release `-pn` numbers kept, one linearised WLS fit of F0, F1 and the phase, frequency and spin-down steps of glitches 3 and 4 gives:
+
+| | Release | Re-timed |
+|---|---|---|
+| Largest residual | 4.03 P | **0.054 P** (coherent) |
+| Weighted RMS | 1,090 ms | **6.1 ms** (red noise not modelled; χ²ᵣ 2,627) |
+| Glitch 3 Δν/ν | 228.5×10⁻⁹ (`.par`) | **225.56×10⁻⁹**, against Dunn HMM 225 and ATNF 227.29 |
+| Glitch 4 Δν/ν | 838.9×10⁻⁹ (`.par`) | **829.13×10⁻⁹**, against Dunn HMM 829 and ATNF 838.7 |
+
+Two notes on the fit:
+- **Fitter:** PINT's downhill fitter refuses the step from χ²ᵣ ≈ 10⁸; the plain WLS fitter takes it in one iteration.
+- **Independent check:** reloading the written `.par` from scratch with the release `.tim` reproduces the fit exactly.
+
+**Glitch 3's epoch, settled by the data.** The bracketing TOAs are MJD 57459.0 and 57487.0.
+- **Inside the gap:** any epoch fits equally (χ² 5.72–5.74×10⁵), because the glitch phase term absorbs where in the gap it sits.
+- **After the TOA at 57487.0:** every epoch fits 4–50× worse and loses coherence, at 57490, at ATNF's 57499.4 and at 57510.
+- **So:** UTMOST's own TOAs put glitch 3 in the gap 57459.0–57487.0, consistent with the release `.par` and with Dunn et al.
+
+**Effect on V5:** coherent solutions now hold 8 of the 12 known glitches: J1740−3015 (4), J1257−1027, J1452−6036, J1703−4851 and J1731−4744. Vela (3) and J1709−4429 (1) remain incoherent.

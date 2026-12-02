@@ -1,0 +1,15 @@
+J1740-3015 re-timing (P = 607.00 ms, N = 229)
+release solution: largest |residual| 4.03 P (incoherent; results/phase2/coherence.csv)
+re-timed: weighted RMS 6.095 ms, largest |residual| 0.054 P, chi2r 2627.2 (red noise not modelled)
+glitch 3: dnu/nu = 225.56e-9  (Dunn HMM 225, ATNF 227.29, lit 237.7)
+glitch 4: dnu/nu = 829.13e-9  (Dunn HMM 829, ATNF 838.7, lit 842.3)
+glitch 3 epoch scan (chi2 of the re-fit with GLEP_3 fixed):
+  bracketing TOAs: 57459.04 | 57486.98
+  GLEP_3 =  57461.00: chi2 = 5.721e+05, largest |residual| 0.054 P
+  GLEP_3 =  57468.46: chi2 = 5.727e+05, largest |residual| 0.054 P
+  GLEP_3 =  57476.00: chi2 = 5.734e+05, largest |residual| 0.054 P
+  GLEP_3 =  57485.00: chi2 = 5.743e+05, largest |residual| 0.054 P
+  GLEP_3 =  57490.00: chi2 = 2.345e+06, largest |residual| 0.528 P
+  GLEP_3 =  57499.40: chi2 = 1.988e+07, largest |residual| 0.410 P
+  GLEP_3 =  57510.00: chi2 = 2.911e+07, largest |residual| 0.482 P
+reload check: written .par + release .tim -> RMS 6.095 ms, largest |residual| 0.054 P

@@ -1,3 +1,4 @@
+    re-timed: J1740-3015 0.054P coherent
 (a) coherence, pulsars/ isolated: coherent 276, marginal 1, incoherent 6
     not coherent: J0835-4510 [pulsars] 39.59P incoherent, J1622-4950 [pulsars] 10.48P incoherent, J0835-4510 [extended] 6.06P incoherent, J1740-3015 [pulsars] 4.03P incoherent, J1048-5832 [pulsars] 3.81P incoherent, J1709-4429 [pulsars] 1.51P incoherent, J1105-6107 [pulsars] 0.60P incoherent, J0742-2822 [pulsars] 0.46P marginal
     frozen test set: no non-coherent pulsar
