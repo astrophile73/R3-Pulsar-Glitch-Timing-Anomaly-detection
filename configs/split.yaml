@@ -1,0 +1,14 @@
+# Phase 1 task 1.8: pulsar-level split. The output (data/processed/splits/) is FROZEN once committed.
+seed: 20261202
+test_fraction: 0.20          # of all isolated pulsars that load
+n_folds: 5                   # grouped K-fold on the development pool (cross-fitting)
+strata:
+  red_noise: true            # TNRedAmp published in the release .par (yes / no)
+  max_gap_quantiles: 3       # terciles of the largest TOA gap (dominant sensitivity driver)
+# Never in the test set; spread across development folds.
+dev_only:
+  catalogued_glitch: true    # any ATNF glitch inside the span (results/phase1/glitches_in_span.csv)
+  par_glitch_terms: true     # any GLEP in the release .par
+  extra:
+    J1622-4950: "magnetar; no Dunn et al. 2022 limit"
+    J1709-4429: "glitch solution on a sidereal-day alias (docs/phase1_outliers.md)"

@@ -24,7 +24,7 @@ Gates are defined in [`validation_gates.md`](validation_gates.md). Phase 1 detai
 | 1.5 | Explain at least 3 outliers | **Done 2026-12-01** |
 | 1.6 | Sample description: span, cadence, gaps, σ_TOA, red noise | **Done 2026-12-01** |
 | 1.7 | Catalogued glitches inside each span; identify the 3rd known glitch the HMM missed | **Done 2026-12-01** |
-| 1.8 | Freeze the test split (≈ 20 %, stratified; K = 5 folds) | |
+| 1.8 | Freeze the test split (≈ 20 %, stratified; K = 5 folds) | **Done 2026-12-02** (frozen on commit) |
 
 ## Phase 2: Simulator and classical baseline (≈ 3–4 weeks). Gate G2
 

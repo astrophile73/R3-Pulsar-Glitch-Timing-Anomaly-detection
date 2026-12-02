@@ -47,3 +47,4 @@
 | 1.5 | 2026-12-01 | Done. `docs/phase1_outliers.md`: all 5 remaining outliers explained (stale `.par` statistics in 4; invalid `CHI2R` in J1825−0935); 3 loader corrections documented |
 | 1.6 | 2026-12-01 | Done. `scripts/plot_sample.py` → `reports/figures/phase1_sample.png`, `phase1_ppdot.png`, `results/phase1/sample_stats.txt` |
 | 1.7 | 2026-12-01 | Done. `scripts/crossmatch_glitches.py`, `docs/phase1_glitches.md`: all 12 known DR1 glitches recovered; the 3rd HMM miss is Vela MJD 56922 (0.39×10⁻⁹); 8 more catalogued small glitches inside spans; J1740−3015's third glitch has 3 conflicting epochs (open) |
+| 1.8 | 2026-12-02 | Done (frozen on commit). `scripts/make_split.py`, `configs/split.yaml` → `data/processed/splits/test_pulsars.txt` (57) and `assignments.csv`; balance in `results/phase1/split_balance.txt`. Known-glitch and other development-only pulsars (18) never in test. The script refuses to overwrite the frozen file. **Phase 1 complete; G1 passed** |

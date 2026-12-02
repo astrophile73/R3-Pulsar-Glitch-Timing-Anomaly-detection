@@ -1,0 +1,14 @@
+isolated pulsars: 283; test 57; development 226 (18 dev-only); seed 20261202; max-gap tercile edges [118.7, 201.5] d
+test     n= 57  red=38.6%  max_gap med=   153 d  med_gap med=  5.0 d  span med=3.10 yr  sigma_TOA med=   427 us  N_TOA med=   71
+dev      n=226  red=40.3%  max_gap med=   148 d  med_gap med=  5.0 d  span med=3.11 yr  sigma_TOA med=   464 us  N_TOA med=   79
+fold0    n= 46  red=41.3%  max_gap med=   165 d  med_gap med=  5.5 d  span med=3.13 yr  sigma_TOA med=   543 us  N_TOA med=   78
+fold1    n= 45  red=40.0%  max_gap med=   133 d  med_gap med=  5.9 d  span med=3.11 yr  sigma_TOA med=   418 us  N_TOA med=   78
+fold2    n= 45  red=42.2%  max_gap med=   150 d  med_gap med=  5.0 d  span med=3.14 yr  sigma_TOA med=   367 us  N_TOA med=   97
+fold3    n= 45  red=40.0%  max_gap med=   133 d  med_gap med=  5.5 d  span med=3.11 yr  sigma_TOA med=   572 us  N_TOA med=   90
+fold4    n= 45  red=37.8%  max_gap med=   150 d  med_gap med=  5.0 d  span med=3.10 yr  sigma_TOA med=   488 us  N_TOA med=   75
+KS test vs eligible dev, max_gap_d    : p = 0.97
+KS test vs eligible dev, median_gap_d : p = 0.77
+KS test vs eligible dev, span_d       : p = 0.35
+KS test vs eligible dev, median_err_us: p = 0.98
+KS test vs eligible dev, ntoa         : p = 0.94
+dev-only by fold: fold0: J1559-5545 J1705-1906 J1825-0935 J1845-0743, fold1: J1452-6036 J1622-4950 J1709-4429 J1740-3015, fold2: J0924-5302 J0942-5552 J1835-1020 J2346-0609, fold3: J0835-4510 J1257-1027 J1731-4744, fold4: J0820-1350 J1703-4851 J1847-0402
