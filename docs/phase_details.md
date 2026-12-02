@@ -91,7 +91,7 @@ Each sub-task has three lines: **What** it produces, **How** it is done, and **D
 - How: an F0 step at a random epoch between the 2nd and second-to-last TOA, plus red and white noise, then refit F0, F1 and phase.
 - Done when: it produces 10⁵ realisations in minutes, deterministic for a given seed.
 
-**2.3 Check against PINT** (2026-12-02: 46/48 pass; the 2 failures lie outside the proposed validated domain, pre-wrap ≤ 7.2 P; **pending the author's approval**; `docs/phase2_validation.md`)
+**2.3 Check against PINT** (done 2026-12-02: passed within the approved validated domain, pre-wrap ≤ 7.2 P, 46/46; `docs/phase2_validation.md`)
 - What: proof that the fast simulator matches real timing software.
 - How: the same injections through PINT's `make_fake_toas_fromMJDs` with a `Glitch` component, then compare residuals.
 - Done when: agreement within tolerance on unit tests (**part of G2**). No training before this passes.

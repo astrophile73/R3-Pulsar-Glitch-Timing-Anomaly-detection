@@ -54,7 +54,9 @@ Ranked by the largest residual left by the authors' fit before wrapping (the "pr
 
 At that scale, which pulse a TOA rounds to depends on its residual to about one part in 10⁶. Any two correct implementations then disagree TOA by TOA, and in both the phase is effectively random.
 
-## Status of the gate: pending your decision
+## Status of the gate: passed within the approved domain (2026-12-02)
+
+**Approved by the author after commit `fa9dd5d`:** validated domain = pre-wrap residual ≤ 7.2 P. 2.3 passes: 46/46 cases inside it. The record below is kept as written before the approval.
 
 By the rule fixed beforehand, **2.3 does not fully pass (46/48)**. The failures lie far outside the range that matters: detection limits are about 10⁻⁸ for typical pulsars and about 10⁻¹⁰ for millisecond pulsars (Dunn et al. 2022), while the failures need 10⁻⁷ in a millisecond pulsar.
 

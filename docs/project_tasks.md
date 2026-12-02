@@ -34,7 +34,7 @@ Gates are defined in [`validation_gates.md`](validation_gates.md). Every sub-tas
 | 2.0b | Re-time J1740−3015 to restore its 4 known glitches for V5. **Done 2026-12-02** (Vela not attempted) |
 | 2.1 | Noise model per pulsar from the release `.par` files; unit-tested amplitude-convention conversion. **Done 2026-12-02** |
 | 2.2 | Fast simulator: F0 step + red noise + white noise, then a refit. **Done 2026-12-02** |
-| 2.3 | Simulator checked against PINT's `Glitch` model (G2). **46/48; validated domain pending approval** |
+| 2.3 | Simulator checked against PINT's `Glitch` model (G2). **Done 2026-12-02: passed within the approved domain (pre-wrap ≤ 7.2 P)** |
 | 2.4 | Noise-only sets with hard negatives: steep red noise, ν̇ switching, anti-glitches, outliers, JUMPs, EFAC > 1 |
 | 2.5 | Classical baseline: step test using each pulsar's red-noise covariance |
 | 2.6 | Baseline false-alarm calibration and completeness, following the Dunn et al. protocol |
