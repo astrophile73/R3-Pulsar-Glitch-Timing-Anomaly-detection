@@ -86,7 +86,7 @@ Each sub-task has three lines: **What** it produces, **How** it is done, and **D
 - How: read the TempoNest values from the `.par` (PINT ignores `TNGlobalEF/EQ`), then convert to one convention.
 - Done when: the conversion is unit-tested; simulated noise has the published power spectrum; the post-fit residual RMS it predicts matches the observed RMS (posterior-predictive check), else the model is marked unreliable.
 
-**2.2 Fast simulator**
+**2.2 Fast simulator** (done 2026-12-02; `docs/phase2_simulator.md`; 1e5 realisations in 0.4–4.3 s)
 - What: synthetic residuals at each pulsar's real TOA epochs and errors, with or without a glitch.
 - How: an F0 step at a random epoch between the 2nd and second-to-last TOA, plus red and white noise, then refit F0, F1 and phase.
 - Done when: it produces 10⁵ realisations in minutes, deterministic for a given seed.

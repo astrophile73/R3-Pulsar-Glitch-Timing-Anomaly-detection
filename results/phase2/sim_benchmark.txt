@@ -1,0 +1,4 @@
+cached pulsars: 278; N_TOA median 78 (J1043-6116), max 648 (J1644-4559)
+J1043-6116: 1e5 realisations (log-uniform dnu/nu 1e-12..1e-5, red+white noise, wrap, refit) in 0.4 s
+J1644-4559: 1e5 realisations (log-uniform dnu/nu 1e-12..1e-5, red+white noise, wrap, refit) in 4.3 s
+all 278 pulsars x 1e3 realisations: 1.3 s
