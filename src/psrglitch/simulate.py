@@ -81,10 +81,12 @@ def glitch_signal(mjd: np.ndarray, epoch_mjd: np.ndarray, dfof: np.ndarray) -> n
     return -np.asarray(dfof)[:, None] * np.clip(dt, 0.0, None)
 
 
-def draw_epochs(setup: SimSetup, n: int, rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
-    """Epochs (barycentric MJD) uniform between the 2nd and second-to-last TOA, and the index of
-    the TOA gap that contains each (gap k lies between TOA k and TOA k+1)."""
-    ep = rng.uniform(setup.bmjd[1], setup.bmjd[-2], n)
+def draw_epochs(setup: SimSetup, n: int, rng: np.random.Generator,
+                first: int = 1) -> tuple[np.ndarray, np.ndarray]:
+    """Epochs (barycentric MJD) uniform between TOA `first` (0-based; default the 2nd TOA) and the
+    second-to-last TOA, and the index of the TOA gap that contains each (gap k lies between TOA k
+    and TOA k+1). first=2 is the range in Dunn et al.'s public upper-limit code (task 2.7b)."""
+    ep = rng.uniform(setup.bmjd[first], setup.bmjd[-2], n)
     return ep, np.searchsorted(setup.bmjd, ep) - 1
 
 

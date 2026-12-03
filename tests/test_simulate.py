@@ -46,6 +46,15 @@ def test_epochs_inside_and_gap_index_consistent():
     assert np.all((s.bmjd[gap] <= ep) & (ep <= s.bmjd[gap + 1]))
 
 
+def test_epochs_from_third_toa_and_default_unchanged():
+    s, _ = toy_setup()
+    ep, gap = draw_epochs(s, 5000, np.random.default_rng(1), first=2)
+    assert ep.min() >= s.bmjd[2] and gap.min() >= 2
+    a = draw_epochs(s, 100, np.random.default_rng(7))
+    b = draw_epochs(s, 100, np.random.default_rng(7), first=1)
+    assert np.array_equal(a[0], b[0])                    # default is the first run's range
+
+
 def test_deterministic_for_a_seed():
     s, _ = toy_setup()
     a = simulate(s, 1e-9, np.random.default_rng(42), n=50)

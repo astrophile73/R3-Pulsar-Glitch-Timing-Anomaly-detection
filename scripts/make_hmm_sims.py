@@ -12,6 +12,11 @@ Sizes: 9 values of dnu/nu log-spaced from 0.1x to 10x Dunn's Table 6 limit; n da
 plus n_null noise-only datasets (the HMM's real false-alarm rate at K_th = 10^0.5).
 Writes data/interim/hmm_sims/<PSR>/{null,s0..s8}/sim_###.tim, the .par used, and
 results/phase2/hmm_sims_truth.csv (epoch, injected gap index, size).
+
+--protocol dunn_code (task 2.7b follow-up, pre-registered 2026-12-03): fresh seed 20261203,
+epochs from the 3rd TOA (as Dunn et al.'s public upper-limit code), no noise-only sets; writes
+data/interim/hmm_sims_b/ and results/phase2/hmm_sims_b_truth.csv. --psrs and --truth allow one
+process per pulsar (per-pulsar seeds, so the outputs do not depend on how the run is split).
 """
 
 import argparse
@@ -42,11 +47,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=100)
     ap.add_argument("--n-null", type=int, default=200)
+    ap.add_argument("--protocol", default="first", choices=["first", "dunn_code"])
+    ap.add_argument("--psrs", nargs="+", default=PSRS)
+    ap.add_argument("--truth", default=None)
     args = ap.parse_args()
+    out_dir, seed, first = OUT, SEED, 1
+    truth_path = ROOT / "results/phase2/hmm_sims_truth.csv"
+    if args.protocol == "dunn_code":
+        out_dir, seed, first, args.n_null = ROOT / "data/interim/hmm_sims_b", 20261203, 2, 0
+        truth_path = ROOT / "results/phase2/hmm_sims_b_truth.csv"
+    if args.truth:
+        truth_path = Path(args.truth)
     cfg = yaml.safe_load((ROOT / "configs/data.yaml").read_text())
     dunn = {r["psr"]: float(r["dfof90_1e9"]) * 1e-9 for r in csv.DictReader(open(ROOT / "data/external/dunn2022_table6.csv"))}
     truth = []
-    for psr in PSRS:
+    for psr in args.psrs:
         src = cfg["version_overrides"].get(psr, "pulsars")
         tim = ROOT / f"data/raw/utmost/{src}/{psr}/{psr}.tim"
         par = ROOT / cfg["timing_overrides"][psr] if psr in cfg["timing_overrides"] else ROOT / f"data/raw/utmost/{src}/{psr}/{psr}.par"
@@ -63,19 +78,19 @@ def main():
             base.table.remove_column("pulse_number")
         order = np.argsort(base.get_mjds().value)
         assert np.allclose(base.get_mjds().value[order], s.mjd, atol=1e-6), "fake TOAs do not match the cache epochs"
-        d = OUT / psr
+        d = out_dir / psr
         if d.exists():
             shutil.rmtree(d)
         d.mkdir(parents=True)
         # the HMM gets the same glitch-free model the TOAs were made from (no local identity lines)
         (d / f"{psr}.par").write_text("".join(l for l in model.as_parfile().splitlines(True)
                                               if not l.startswith(("# User", "# Host", "# OS", "# Python"))))
-        rng = np.random.default_rng([SEED, zlib.crc32(psr.encode())])
+        rng = np.random.default_rng([seed, zlib.crc32(psr.encode())])
         sizes = dunn[psr] * np.logspace(-1, 1, 9)
-        sets = [("null", 0.0, args.n_null)] + [(f"s{i}", sz, args.n) for i, sz in enumerate(sizes)]
+        sets = ([("null", 0.0, args.n_null)] if args.n_null else []) + [(f"s{i}", sz, args.n) for i, sz in enumerate(sizes)]
         for name, size, n in sets:
             (d / name).mkdir()
-            ep, gap = draw_epochs(s, n, rng)
+            ep, gap = draw_epochs(s, n, rng, first=first)
             r = s.noise.simulate(s.t_s, s.err_s, rng, n=n) + glitch_signal(s.bmjd, ep, np.full(n, size))
             for k in range(n):
                 t = copy.deepcopy(base)
@@ -89,7 +104,7 @@ def main():
                 truth.append({"psr": psr, "set": name, "sim": k, "dfof": size,
                               "epoch_mjd": ep[k] if size else "", "gap_index": int(gap[k]) if size else ""})
         print(f"{psr}: {sum(n for _, _, n in sets)} .tim files; sizes {sizes.min():.2e}-{sizes.max():.2e}")
-    with open(ROOT / "results/phase2/hmm_sims_truth.csv", "w", newline="") as fh:
+    with open(truth_path, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(truth[0]))
         w.writeheader()
         w.writerows(truth)

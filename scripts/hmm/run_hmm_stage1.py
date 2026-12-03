@@ -51,6 +51,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--doi", default="dunn", choices=["dunn", "demo"])
     ap.add_argument("--engine", default="octave", choices=["octave", "gpu"])
+    ap.add_argument("--neighbours", action="store_true",
+                    help="with --gaps: also evaluate the gaps either side (Dunn et al.'s public UL code)")
     ap.add_argument("--gaps", nargs="+", type=int, default=None,
                     help="0-based gap index per .tim (gap k lies between sorted TOAs k and k+1) to "
                          "evaluate only that gap; the HMM's MATLAB index is k + 1")
@@ -68,7 +70,8 @@ def main():
             np.savetxt(w / f"{name}.dat", arr)
         np.savetxt(w / "params.txt", [h.f_fiducial, -h.fd_fiducial, h.fdd_fiducial, sigma])
         if args.gaps is not None:
-            np.savetxt(w / "gaps.txt", [args.gaps[i] + 1], fmt="%d")
+            g = args.gaps[i] + 1
+            np.savetxt(w / "gaps.txt", [g - 1, g, g + 1] if args.neighbours else [g], fmt="%d")
         dirs.append(str(w))
         mjds.append(np.concatenate([[0.0], np.cumsum(h.zs) / 86400.0]))
     (work / "list.txt").write_text("\n".join(dirs) + "\n")

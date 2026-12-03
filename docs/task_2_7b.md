@@ -98,3 +98,23 @@ Run: 4,500 injection datasets (5 pulsars × 9 sizes × 100) scored at the inject
 - Almost all large-glitch misses fall in one long early gap: J1703 gap 1 (222 d, 54 of 57 misses); J1257 gaps 5 and 4 (336 d and 130 d, 47 of 56).
 - Dunn et al.'s public upper-limit code (`hmm_wrapper/do_ul_sigmoid_fit.py`, `do_matlab_analysis_ul.m`) differs from our reading of their App. B: (i) epochs uniform in time from the **3rd** TOA, (ii) a detection counts in the injected gap **or either neighbour**, (iii) noise from libstempo `add_efac`/`add_rednoise` and an F0/F1 refit before the HMM, (iv) a sigmoid fit for the limit. That code may postdate the 2022 analysis (the paper describes bisection).
 - With epochs from the 3rd TOA (exact conditioning of our injections), J1703 becomes 1.23× of Table 6; the others are unchanged (J1257 4.45×). J1257 remains unexplained; (ii)–(iii) are untested.
+
+## Follow-up (option B, pre-registered 2026-12-03 13:55 IST before any code or run)
+
+Changes from the first run, and nothing else: injection epochs uniform in time from the **3rd** TOA, and a detection counts in gap **g−1, g or g+1**, both as in Dunn et al.'s public upper-limit code. 4,500 fresh datasets (seed 20261203), GPU engine; every dataset has finite ln K at all three gaps. `scripts/hmm_followup.py` → `results/phase2/hmm_followup.txt`.
+
+| Pulsar | Table 6 | First run HMM/T6 | Follow-up HMM limit [16–84%] | HMM/T6 | Within 3× | Null false alarms, any 3-gap window |
+|---|---|---|---|---|---|---|
+| J1257−1027 | 1.2e-9 | 4.41 | 3.27e-9 [3.19–3.34] | 2.73 | yes | 0/20 |
+| J1452−6036 | 1.4e-8 | 1.11 | 1.31e-8 [1.29–1.33] | 0.94 | yes | 1/20 |
+| J1703−4851 | 1.2e-8 | 10.0 | 1.04e-8 [1.01–1.07] | 0.87 | yes | 0/20 |
+| J1731−4744 | 6.2e-8 | 1.21 | 5.28e-8 [5.04–5.48] | 0.85 | yes | 0/20 |
+| J1740−3015 | 4.1e-8 | 0.88 | 2.92e-8 [2.63–3.12] | 0.71 | yes | 1/20 |
+
+**Follow-up rule: PASS.** The first run's pre-registered result remains a FAIL; the follow-up explains it.
+
+**Reading:**
+- Two protocol details, which our reading of Dunn et al.'s App. B missed and their public code contains, account for the failures. J1703 moves from 10× to 0.87×; J1257 from 4.4× to 2.7×. J1257 passes, but narrowly; its remaining factor may come from the untested differences (libstempo noise injection, the F0/F1 refit, the sigmoid estimator).
+- With Dunn's protocol, our simulations reproduce their published HMM limits within 3× for all five shared pulsars, four of them within 30%. Our simulator and published-noise realisations behave like theirs, which was the purpose of the revised G2 part 2.
+- Uncertain: whether the public code is exactly what produced the 2022 Table 6 (the paper describes a bisection rather than a sigmoid fit).
+- The like-for-like HMM-versus-baseline comparison (same epochs, same detection definition) is the first run's: the baseline's limit is 8–330× below the HMM's. The upper end (J1703) is inflated by the HMM's plateau from the early long gap; a comparison on epochs from the 3rd TOA for both methods is the fair version for the note (next step).

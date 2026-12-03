@@ -1,0 +1,13 @@
+Task 2.7b follow-up (pre-registered 2026-12-03): epochs from the 3rd TOA; detection in gap g-1, g or g+1
+pulsar        Table 6   first run (HMM/T6)    follow-up limit [16-84%]          HMM/T6  within 3x   n per size   null FA, 3-gap window, any position
+J1257-1027  1.2e-09    5.30e-09 ( 4.41)    3.27e-09 [3.19e-09-3.34e-09]         2.73   True       100-100       0/20
+    Pd per size: 0.00 0.00 0.00 0.02 0.36 0.64 0.99 1.00 1.00
+J1452-6036  1.4e-08    1.55e-08 ( 1.11)    1.31e-08 [1.29e-08-1.33e-08]         0.94   True       100-100       1/20
+    Pd per size: 0.02 0.01 0.01 0.36 0.97 1.00 1.00 1.00 1.00
+J1703-4851  1.2e-08    1.20e-07 (10.00)    1.04e-08 [1.01e-08-1.07e-08]         0.87   True       100-100       0/20
+    Pd per size: 0.00 0.02 0.17 0.65 0.98 0.99 0.99 0.99 1.00
+J1731-4744  6.2e-08    7.51e-08 ( 1.21)    5.28e-08 [5.04e-08-5.48e-08]         0.85   True       100-100       0/20
+    Pd per size: 0.13 0.35 0.53 0.72 0.97 1.00 1.00 1.00 1.00
+J1740-3015  4.1e-08    3.59e-08 ( 0.88)    2.92e-08 [2.63e-08-3.12e-08]         0.71   True       100-100       1/20
+    Pd per size: 0.11 0.19 0.59 0.83 1.00 1.00 1.00 1.00 1.00
+FOLLOW-UP RULE (every shared pulsar within 3x of Table 6): PASS   [the first run's pre-registered FAIL stands]
