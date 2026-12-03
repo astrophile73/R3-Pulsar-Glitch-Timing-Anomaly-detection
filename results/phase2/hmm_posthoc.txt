@@ -1,0 +1,17 @@
+POST HOC (defined after the pass-rule result; does not change it)
+
+1. HMM misses at sizes 2x-10x Table 6, by injected gap
+pulsar        Pd    missed  gap length median det/missed [d]  Pd in gaps >100 d (n)  gaps holding the misses (index: n)
+J1257-1027  0.86     56       37 /    336                0.62 (124)            5: 35, 4: 12, 6: 3   [gap lengths: 336 d, 130 d, 20 d]
+J1452-6036  1.00      1        5 /     23                nan (0)            3: 1   [gap lengths: 23 d]
+J1703-4851  0.86     57       63 /    222                0.55 (120)            1: 54, 59: 3   [gap lengths: 222 d, 99 d]
+J1731-4744  0.99      2       24 /     24                nan (0)            2: 1, 16: 1   [gap lengths: 24 d, 24 d]
+J1740-3015  1.00      0       18 /    nan                nan (0)               [gap lengths: ]
+
+2. Epoch range as in Dunn et al.'s public UL code (uniform in time from the 3rd TOA)
+pulsar        Table 6   as run (from 2nd TOA)   from 3rd TOA         datasets kept per size
+J1257-1027  1.2e-09   5.30e-09 ( 4.41x)       5.34e-09 ( 4.45x)       96-100
+J1452-6036  1.4e-08   1.55e-08 ( 1.11x)       1.55e-08 ( 1.11x)       99-100
+J1703-4851  1.2e-08   1.20e-07 (10.00x)       1.48e-08 ( 1.23x)       80-90
+J1731-4744  6.2e-08   7.51e-08 ( 1.21x)       7.51e-08 ( 1.21x)       100-100
+J1740-3015  4.1e-08   3.59e-08 ( 0.88x)       3.58e-08 ( 0.87x)       95-100

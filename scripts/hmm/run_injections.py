@@ -26,11 +26,11 @@ OUT = ROOT / "data/interim/hmm_results"
 
 
 def run(job):
-    par, tims, gaps, out = job
+    par, tims, gaps, out, engine = job
     if out.exists():
         return f"skip {out.name}"
     cmd = [sys.executable, str(ROOT / "scripts/hmm/run_hmm_stage1.py"), "--par", str(par),
-           "--tims", *map(str, tims), "--out", str(out), "--doi", "dunn"]
+           "--tims", *map(str, tims), "--out", str(out), "--doi", "dunn", "--engine", engine]
     if gaps is not None:
         cmd += ["--gaps", *map(str, gaps)]
     res = subprocess.run(cmd, capture_output=True, text=True)
@@ -42,6 +42,9 @@ def main():
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--chunk", type=int, default=20)
     ap.add_argument("--n-null", type=int, default=20)
+    ap.add_argument("--engine", default="octave", choices=["octave", "gpu"],
+                    help="gpu: scripts/hmm/hmm_gpu.py, validated against Octave (docs/decisions.md 2026-12-03); "
+                         "input preparation still runs in parallel on the CPU, GPU jobs run one at a time")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     truth = list(csv.DictReader(open(ROOT / "results/phase2/hmm_sims_truth.csv")))
@@ -57,9 +60,9 @@ def main():
                 part = rows[i:i + step]
                 tims = [SIMS / psr / st / f"sim_{int(r['sim']):03d}.tim" for r in part]
                 gaps = None if st == "null" else [int(r["gap_index"]) for r in part]
-                jobs.append((par, tims, gaps, OUT / f"{psr}_{st}_{i:03d}.npz"))
+                jobs.append((par, tims, gaps, OUT / f"{psr}_{st}_{i:03d}.npz", args.engine))
     ntoa = {}
-    for par, tims, gaps, out in jobs:
+    for par, tims, gaps, out, _ in jobs:
         if par not in ntoa:
             ntoa[par] = sum(1 for l in open(tims[0]) if l.strip() and not l.startswith(("FORMAT", "MODE", "C ", "#")))
     cost = lambda j: ntoa[j[0]] ** 2 if j[2] is None else ntoa[j[0]] * len(j[1])

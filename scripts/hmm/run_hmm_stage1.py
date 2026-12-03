@@ -8,6 +8,8 @@ Run with the separate HMM environment (Python 3.11, libstempo, Octave); TEMPO2 m
 DOI "dunn": Dunn et al. 2022 Table 2 (frequency [-3, 3]e-7 Hz in 4e-10 Hz bins; fdot
 [max(0.1 F1, -1e-14), min(-0.1 F1, 1e-14)] in 11 bins; sigma = max(dfdot / sqrt(<z>), 1e-21)).
 DOI "demo": the repository's J1452-6036 demo settings.
+Engine "octave" (default): Dunn's MATLAB code under Octave. Engine "gpu": scripts/hmm/hmm_gpu.py
+(PyTorch port) run in the project environment on the same input files.
 Output .npz: per .tim, the ln Bayes factors for one glitch at each HMM gap (array of length
 N_TOA - 1, NaN at the edges), and the sorted TOA MJDs the HMM used.
 """
@@ -48,6 +50,7 @@ def main():
     ap.add_argument("--tims", nargs="+", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--doi", default="dunn", choices=["dunn", "demo"])
+    ap.add_argument("--engine", default="octave", choices=["octave", "gpu"])
     ap.add_argument("--gaps", nargs="+", type=int, default=None,
                     help="0-based gap index per .tim (gap k lies between sorted TOAs k and k+1) to "
                          "evaluate only that gap; the HMM's MATLAB index is k + 1")
@@ -69,6 +72,23 @@ def main():
         dirs.append(str(w))
         mjds.append(np.concatenate([[0.0], np.cumsum(h.zs) / 86400.0]))
     (work / "list.txt").write_text("\n".join(dirs) + "\n")
+    if args.engine == "gpu":
+        res = subprocess.run([str(ROOT.parent / "pulsar_env" / "bin" / "python"), str(HERE / "hmm_gpu.py"),
+                              "--list", str(work / "list.txt")], stdout=subprocess.DEVNULL,
+                             stderr=subprocess.PIPE, text=True)
+        if res.returncode != 0:
+            raise RuntimeError("GPU engine failed:\n" + res.stderr[-2000:])
+    else:
+        run_octave(work)
+    lnbf = [np.loadtxt(Path(d) / "lnbf.dat") for d in dirs]
+    np.savez(args.out, lnbf=np.array(lnbf, dtype=object), dt_days=np.array(mjds, dtype=object),
+             tims=np.array(args.tims), doi=args.doi, sigma=sigma, n_freq=len(freqs), n_fdot=len(fdots),
+             engine=args.engine)
+    shutil.rmtree(work)
+    print(f"{len(dirs)} datasets; grid {len(freqs)} x {len(fdots)}; sigma {sigma:.3e}; engine {args.engine}")
+
+
+def run_octave(work):
     cmd = (f"addpath('{HMM_CODE}'); addpath('{HMM_CODE}/HMM'); addpath('{HMM_CODE}/Utilities'); "
            f"addpath('{HERE}'); addpath('{HERE}/octave_compat'); stage1_bf('{work}/list.txt');")
     prefix = Path(os.environ.get("CONDA_PREFIX", Path.home() / "miniforge3/envs/hmm"))
@@ -77,11 +97,6 @@ def main():
                          env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
     if res.returncode != 0:
         raise RuntimeError("Octave failed:\n" + res.stderr[-2000:])
-    lnbf = [np.loadtxt(Path(d) / "lnbf.dat") for d in dirs]
-    np.savez(args.out, lnbf=np.array(lnbf, dtype=object), dt_days=np.array(mjds, dtype=object),
-             tims=np.array(args.tims), doi=args.doi, sigma=sigma, n_freq=len(freqs), n_fdot=len(fdots))
-    shutil.rmtree(work)
-    print(f"{len(dirs)} datasets; grid {len(freqs)} x {len(fdots)}; sigma {sigma:.3e}")
 
 
 if __name__ == "__main__":
